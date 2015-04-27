@@ -25,16 +25,17 @@ Graphity has a built-in document layout convention, which uses RDF classes from 
   <graphity-processor/pulse> a foaf:Document, gp:Item, sioc:Item ; # 1st level item
     sioc:has_container <graphity-processor> .
 ```
-And so on, deeper down into the container tree where items are leaves - just like folders and files in a filesystem.
+And so on, deeper down into the container hierarchy where items are leaves - a parent/child relationship just like with folders and files in a filesystem.
+Here the example above is depicted as a resource tree, with resource URIs relative to their parents':
 
 ```
-<> a gp:Space
-+-- <graphity-client> a gp:Container
-+-- <graphity-core> a gp:Container
-+-- <graphity-processor> a gp:Container
-|   +-- <wiki> a gp:Container
-|   |   +-- <Data-hierarchy> a gp:Item
-|   +-- <pulse> a gp:Item
+<>
++-- <graphity-client>
++-- <graphity-core>
++-- <graphity-processor>
+|   +-- <wiki>
+|   |   +-- <Data-hierarchy>
+|   +-- <pulse>
 ```
 All HTTP-accessible resources (which excludes hash URIs such as `<graphity-processor#this>`) are `foaf:Document`s.
 By convention, the slashes in the URI structure mark a SIOC parent/children relation in RDF.
