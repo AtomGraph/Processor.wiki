@@ -24,7 +24,7 @@ Each parameter is declared as `<init-param>` under `<servlet>`, for example:
   <dt><samp>http://graphity.org/gp#datasetLocation</samp></dt>
   <dd>Location of the RDF quad file which will be served as the webapp's dataset. Relative to the <a href="../blob/master/src/main/resources/">src/main/resources</a> folder</dd>
   <dt><samp>http://graphity.org/gp#sitemap</samp></dt>
-  <dd>URI for sitemap OWL ontology for this application. Needs to refer to <samp>owl:Ontology</samp> instance, not the ontology file. Can be mapped to a local file using <a href="../blob/master/src/main/resources/prefix-mapping.n3">prefix-mapping.n3</a>.</dd>
+  <dd>URI for sitemap OWL ontology for this application. Needs to refer to <samp>owl:Ontology</samp> instance, not the ontology file. Can be mapped to a local file using <a href="../blob/master/src/main/resources/location-mapping.n3">location-mapping.n3</a>.</dd>
   <dt><samp>http://www.w3.org/ns/sparql-service-description#endpoint</samp></dt>
   <dd>SPARQL endpoint the server is operating on. This endpoint is also accessible via local endpoint proxy,
 e.g. <samp><a href="http://localhost:8080/sparql">http://localhost:8080/sparql</a></samp></dd>
