@@ -45,4 +45,4 @@ As opposed to [Graphity Core configuration](../../graphity-core/blob/master/src/
 
 _At some point we might move to native RDF configuration._
 
-See also [Graphity Client configuration](../../wiki/Configuration).
+See also [Graphity Client configuration](../../graphity-client/wiki/Configuration).
