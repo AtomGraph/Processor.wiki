@@ -15,8 +15,7 @@ Dependencies
 ------------
 
 Since Linked Data is a combination of HTTP/REST and RDF, Graphity's main dependencies are:
-* [SPIN API](http://topbraid.org/spin/api/) to manipulate SPARQL queries and enable constraints. It depends on: 
-** [Apache Jena](http://jena.apache.org) to manipulate RDF
+* [SPIN API](http://topbraid.org/spin/api/) to manipulate SPARQL queries and enable constraints. SPIN API depends on [Apache Jena](http://jena.apache.org).
 * [Jersey](http://jersey.java.net) (implementation of [JAX-RS](https://jax-rs-spec.java.net)) to handle HTTP and REST
 
 Graphity's implementation can be seen as a bridge between the two frameworks.
