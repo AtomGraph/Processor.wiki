@@ -16,7 +16,7 @@ An example of a resource template:
         rdfs:label "Labelled resource container" ;
         rdfs:isDefinedBy <#> .
 
-In this example, resource's URI template is `/resources/labelled`, defined using `gp:uriTemplate` property. The template is mapped to the following SPARQL query in SPIN syntax using `spin:query` property:
+In this example, resource's URI template is `/resources/labelled`, defined using `gp:uriTemplate` property. The template is mapped to the following SPARQL query in SPIN syntax using `gp:query` property:
 
     <#DescribeLabelResources>    a       sp:Describe, sp:Query ;
           sp:text """
