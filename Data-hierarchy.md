@@ -27,5 +27,14 @@ Graphity has a built-in document layout convention, which uses RDF classes from 
 ```
 And so on, deeper down into the container tree where items are leaves - just like folders and files in a filesystem.
 
+```
+<>
++-- _config.yml
++-- _drafts
+|   +-- begin-with-the-crazy-ideas.textile
+|   +-- on-simplicity-in-technology.markdown
++-- _includes
+|   +-- footer.html
+```
 All HTTP-accessible resources (which excludes hash URIs such as `<graphity-processor#this>`) are `foaf:Document`s.
 By convention, the slashes in the URI structure mark a SIOC parent/children relation in RDF.
