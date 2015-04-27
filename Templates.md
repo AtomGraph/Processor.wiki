@@ -74,7 +74,7 @@ Query bindings
 
 Like in SPIN API, `?this` variable has a special meaning in Graphity. When processsing SPARQL query, GP always sets values to the following variables:
 <dl>
-  <dt>`?this`</dt>
+  <dt>?this</dt>
   <dd>the URI of the request (_excluding query string_)
   <dt>?baseUri</dt>
   <dd>the base URI of the application</dd>
