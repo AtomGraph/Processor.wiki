@@ -12,7 +12,6 @@ Customization
 
 What Graphity Processor can be quickly extended to do:
 * store RDF data into the triplestore
-* control RDF input quality with SPARQL-based constraints
 * search by dynamically adding filters or values to the query
 * ordering pages by property columns
 
