@@ -5,24 +5,31 @@ Graphity has a built-in document layout convention, which uses RDF classes from 
   @prefix foaf: <http://xmlns.com/foaf/0.1/> .
   @prefix sioc:	<http://rdfs.org/sioc/ns#> .
 
-  <> a foaf:Document, gp:Container, gp:Space, sioc:Container, sioc:Space . # webapp root resource
+  # webapp root resource
+  <> a foaf:Document, gp:Container, gp:Space, sioc:Container, sioc:Space .
 
-  <graphity-client> a foaf:Document, gp:Container, sioc:Container ; # 1st level container
+  # 1st level container
+  <graphity-client> a foaf:Document, gp:Container, sioc:Container ;
     sioc:has_parent <> .
 
-  <graphity-core> a foaf:Document, gp:Container, sioc:Container ; # 1st level container
+  # 1st level container
+  <graphity-core> a foaf:Document, gp:Container, sioc:Container ;
     sioc:has_parent <> .
 
-  <graphity-processor> a foaf:Document, gp:Container, sioc:Container ; # 1st level container
+  # 1st level container
+  <graphity-processor> a foaf:Document, gp:Container, sioc:Container ;
     sioc:has_parent <> .
 
-  <graphity-processor/wiki> a foaf:Document, gp:Container, sioc:Container ; # 2nd level container
+  # 2nd level container
+  <graphity-processor/wiki> a foaf:Document, gp:Container, sioc:Container ;
     sioc:has_parent <graphity-processor> .
 
-  <graphity-processor/wiki/Data-hierarchy> a foaf:Document, gp:Item, sioc:Item ; # 2nd level item
+  # 2nd level item
+  <graphity-processor/wiki/Data-hierarchy> a foaf:Document, gp:Item, sioc:Item ;
     sioc:has_container <graphity-processor/wiki> .
 
-  <graphity-processor/pulse> a foaf:Document, gp:Item, sioc:Item ; # 1st level item
+  # 1st level item
+  <graphity-processor/pulse> a foaf:Document, gp:Item, sioc:Item ;
     sioc:has_container <graphity-processor> .
 ```
 And so on, deeper down into the container hierarchy where items are leaves - a parent/child relationship just like with folders and files in a filesystem.
