@@ -92,7 +92,7 @@ and the following `POST` or `PUT` request body:
 
 _:item a gp:Item .
 ```
-The request will be rejected, as the `_:item` resource has `gp:Item` type but does not have the `gp:slug` property required by its constraint.
+The request will be rejected, as the `_:item` resource has `gp:Item` type but does not have the `gp:slug` property required by the SPIN constraint.
 
 Blank node skolemization
 ------------------------
