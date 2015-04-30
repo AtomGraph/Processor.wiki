@@ -75,7 +75,7 @@ Consider the following resource class with a constraint (other properties omitte
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:	<http://www.w3.org/2002/07/owl#> .
 @prefix gp:     <http://graphity.org/gp#> .
-@prefix sp:	<http://spinrdf.org/sp#> .
+@prefix sp:     <http://spinrdf.org/sp#> .
 @prefix spin:	<http://spinrdf.org/spin#> .
 @prefix dqc:	<http://semwebquality.org/ontologies/dq-constraints#> .
 
@@ -88,6 +88,8 @@ gp:Item a rdfs:Class, owl:Class, gp:Template ;
 and the following `POST` or `PUT` request body:
 
 ```
+@prefix gp:     <http://graphity.org/gp#> .
+
 _:item a gp:Item .
 ```
 The request will be rejected, as the `_:item` resource has `gp:Item` type but does not have the `gp:slug` property required by its constraint.
