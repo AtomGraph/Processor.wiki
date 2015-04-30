@@ -60,8 +60,30 @@ Here's the map of Graphity Processor API:
   </tbody>
 </table>
 
+All RDF serializations supported by Jena (registered in [`RDFLanguages`](https://jena.apache.org/documentation/javadoc/arq/org/apache/jena/riot/RDFLanguages.html)) are accepted.
+
 Validation
 ----------
+
+All incoming RDF is validated using SPIN API against the `spin:constraint`s in the sitemap. [The validation is executed where???]. If any constraint is violated, the request is rejected and response with `400 Bad Request` status is returned.
+
+The constraints themselves are either `ASK` (for a simple true/false answer) or `CONSTRUCT` (for a more detailed violation message) queries. [The Data Quality Constraints Library](http://semwebquality.org/ontologies/dq-constraints) is a useful ontology to import, as it contains some often needed constraints such as a check for missing properties.
+
+Consider the following resource class with a constraint (other properties omitted):
+
+```
+gp:Item a rdfs:Class, owl:Class, gp:Template ;
+    spin:constraint [ a dqc:MissingProperties ;
+	    sp:arg1 gp:Item ;
+	    sp:arg2 gp:slug
+	] .
+```
+and the following `POST` or `PUT` request body:
+
+```
+_:item a gp:Item .
+```
+The request will be rejected, as the `_:item` resource has `gp:Item` type but does not have the `gp:slug` property required by its constraint.
 
 Blank node skolemization
 ------------------------
