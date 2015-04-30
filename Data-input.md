@@ -16,7 +16,7 @@ Here's the map of Graphity Processor API:
   </thead>
   <tbody>
     <tr>
-      <td><samp>POST</samp></td>
+      <td rowspan="2"><samp>POST</samp></td>
       <td><code>gp:Container</code></td>
       <td><code>gp:Container</code></td>
       <td>every <code>foaf:Document</code> gets <code>sioc:has_container &lt;target&gt;</code>
@@ -25,7 +25,6 @@ Here's the map of Graphity Processor API:
       <td><samp>303 See Other</samp></td>
     </tr>
     <tr>
-      <td><samp>POST</samp<</td>
       <td><code>gp:Item</code></td>
       <td><code>gp:Container</code></td>
       <td>every <code>gp:Container</code> gets <code>sioc:has_parent &lt;target&gt;</code>
@@ -34,7 +33,7 @@ Here's the map of Graphity Processor API:
       <td><samp>303 See Other</samp></td>
     </tr>
     <tr>
-      <td><samp>PUT</samp></td>
+      <td rowspan="2"><samp>PUT</samp></td>
       <td><code>gp:Item</code></td>
       <td><code>gp:Item</code></td>
       <td></td>
@@ -45,7 +44,6 @@ Here's the map of Graphity Processor API:
       <td><samp>200 OK</samp></td>
     </tr>
     <tr>
-      <td><samp>PUT</samp></td>
       <td><code>gp:Item</code></td>
       <td>none</td>
       <td>???</td>
