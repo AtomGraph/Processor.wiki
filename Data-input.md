@@ -100,7 +100,11 @@ The request will be rejected, as the `_:item` resource has `gp:Item` type but do
 Blank node skolemization
 ------------------------
 
-Blank nodes in `POST` OR `PUT` request payload are skolemized, i.e. renamed into URI resources. A special URI template value is defined on a resource template using `gp:skolemTemplate`. Only resources with types `rdfs:definedBy` the sitemap ontology are skolemized, unmatched bnodes are left untouched.
+Blank nodes in `POST` OR `PUT` request payload are skolemized, i.e. renamed into URI resources. A special URI template value is defined on a resource template using `gp:skolemTemplate`. Variable names in the template map to property local names in the blank node resource description, and property values are bound to the variables during URI building.
+
+Resources that are do not have `foaf:Document` type (e.g. denoting `foaf:Person` or `skos:Concept` that is the topic of the document) are skolemized using the document URI template, and `#this` fragment identifier is added.
+After a relative URI is built from the template, it is resolved against the request URI and becomes absolute.
+Only resources with types `rdfs:definedBy` the sitemap ontology are skolemized, unmatched bnodes are left untouched. 
 
 For example, using `gp:Item gp:skolemTemplate "/{slug}"` as the URI template and `http://localhost:8080/graphity-client/items` as request URI, skolemizing the following request body with a URI template `/items/{slug}`
 ```
