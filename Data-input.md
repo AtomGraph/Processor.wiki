@@ -1,5 +1,8 @@
 RDF input
 ---------
+
+`POST` HTTP request to a `gp:Container` is used to create a new child resource, while `PUT` is used to replace existing representation. The update is done using SPARQL Update template attached to resource template using `gp:update` property. However, [Graph Store Protocol]() is often more convenient .
+
 Here's the map of Graphity Processor API:
 
 <table>
@@ -96,3 +99,20 @@ The request will be rejected, as the `_:item` resource has `gp:Item` type but do
 
 Blank node skolemization
 ------------------------
+
+Blank nodes in `POST` OR `PUT` request payload are skolemized, i.e. renamed into URI resources. A special URI template value is defined on a resource template using `gp:skolemTemplate`. Only resources with types `rdfs:definedBy` the sitemap ontology are skolemized, unmatched bnodes are left untouched.
+
+For example, using `gp:Item gp:skolemTemplate "/{slug}"` as the URI template and `http://localhost:8080/graphity-client/items` as request URI, skolemizing the following request body with a URI template `/items/{slug}`
+```
+@prefix gp:     <http://graphity.org/gp#> .
+
+_:item a gp:Item ;
+  gp:slug "42" .
+```
+yields following result which is ready to be stored in the triplestore:
+```
+@prefix gp:     <http://graphity.org/gp#> .
+
+<http://localhost:8080/graphity-client/items/42> a gp:Item ;
+  gp:slug "42" .
+```
