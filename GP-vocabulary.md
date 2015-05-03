@@ -38,6 +38,33 @@ These properties can be used on [resource template](Templates#resource-templates
   <dt>gp:skolemTemplate</dt>
   <dd>Container-relative URI template for blank node skolemization (JAX-RS syntax)</dd>
   <dt>gp:defaultLimit</dt>
+  <dd>Default `LIMIT` modifier value for the first `SELECT` sub-query</dd>
+  <dt>gp:defaultOffset</dt>
+  <dd>Default `OFFSET` modifier value for the first `SELECT` sub-query</dd>
+  <dt>gp:defaultOrderBy</dt>
+  <dd>Default variable name of the default `ORDER BY` for the first `SELECT` sub-query</dd>
+  <dt>gp:defaultDesc</dt>
+  <dd>Default value of `DESC` on `ORDER BY` for the first `SELECT` sub-query. `true` means `DESC` is set.</dd>
+  <dt>gp:lang</dt>
+  <dd>Content language as `rdf:langString`</dd>
+  <dt>gp:cacheControl</dt>
+  <dd>Value of the HTTP <code>Cache-Control</code> response header</dd>
+  <dt>gp:loadClass</dt>
+  <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with `java:` URI scheme.</dd>
+</dl>
+
+HATEOAS
+-------
+
+These properties are added by Graphity to resource descriptions to enable [HATEOAS](http://en.wikipedia.org/wiki/HATEOAS) state transitions over HTTP:
+<dl>
+  <dt>gp:pageOf</dt>
+  <dd>Links page resource to its container resource</dd>
+  <dt>gp:constructorOf</dt>
+  <dd>Constructor resource that includes result of the `gp:template` `CONSTRUCT` query</dd>
+  <dt>gp:mode</dt>
+  <dd>Processor mode (e.g. `gp:ConstructMode`)</dd>
+  <dt>gp:limit</dt>
   <dd>`LIMIT` modifier value for the first `SELECT` sub-query</dd>
   <dt>gp:defaultOffset</dt>
   <dd>`LIMIT` modifier value for the first `SELECT` sub-query</dd>
@@ -52,9 +79,6 @@ These properties can be used on [resource template](Templates#resource-templates
   <dt>gp:loadClass</dt>
   <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with 'java:' URI scheme.</dd>
 </dl>
-
-HATEOAS
--------
 
 Classes
 =======
