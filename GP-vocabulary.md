@@ -40,6 +40,18 @@ These properties can be used on [resource template](Templates#resource-templates
   <dt>gp:cacheControl</dt>
   <dd>Value of the HTTP <code>Cache-Control</code> response header</dd>
 
+  <dt>gp:defaultLimit</dt>
+  <dd>`LIMIT` modifier value for the first `SELECT` sub-query</dd>
+  <dt>gp:defaultOffset</dt>
+  <dd>`LIMIT` modifier value for the first `SELECT` sub-query</dd>
+  <dt>gp:defaultOrderBy</dt>
+  <dd>Variable name of the default `ORDER BY` for the first `SELECT` sub-query</dd>
+  <dt>gp:defaultDesc</dt>
+  <dd>If `true`, sets `DESC` on `ORDER BY` for the first `SELECT` sub-query</dd>
+  <dt>gp:loadClass</dt>
+  <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with 'java:' URI scheme.</dd>
+  <dt>gp:lang</dt>
+  <dd>If `true`, sets `DESC` on `ORDER BY` for the first `SELECT` sub-query</dd>
 </dl>
 
 HATEOAS
