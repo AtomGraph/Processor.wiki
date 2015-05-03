@@ -38,7 +38,7 @@ These properties can be used on [resource template](Templates#resource-templates
   <dt>gp:skolemTemplate</dt>
   <dd>Container-relative URI template for blank node skolemization (JAX-RS syntax)</dd>
   <dt>gp:cacheControl</dt>
-  <dd>Value of the HTTP Cache-Control response header</dd>
+  <dd>Value of the HTTP <code>Cache-Control</code> response header</dd>
 
 </dl>
 
