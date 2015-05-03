@@ -33,7 +33,7 @@ These properties can be used on [resource template](Templates#resource-templates
   <dd>SPIN update to remove resource description</dd>
   <dt>gp:template</dt>
   <dd>SPIN query to construct instance template (<code>CONSTRUCT</code>)</dd>
-  <dd>See also [SPIN Constructors](http://spinrdf.org/spin.html#spin-constructors).
+  <dd>See also <a href="http://spinrdf.org/spin.html#spin-constructors">SPIN Constructors</a>.
   <dt>gp:uriTemplate</dt>
   <dd>URI template for resource matching (JAX-RS syntax)</dd>
   <dt>gp:skolemTemplate</dt>
