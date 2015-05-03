@@ -38,19 +38,19 @@ These properties can be used on [resource template](Templates#resource-templates
   <dt>gp:skolemTemplate</dt>
   <dd>Container-relative URI template for blank node skolemization (JAX-RS syntax)</dd>
   <dt>gp:defaultLimit</dt>
-  <dd>Default `LIMIT` modifier value for the first `SELECT` sub-query</dd>
+  <dd>Default <code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:defaultOffset</dt>
-  <dd>Default `OFFSET` modifier value for the first `SELECT` sub-query</dd>
+  <dd>Default <code>OFFSET</code> modifier value for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:defaultOrderBy</dt>
-  <dd>Default variable name of the default `ORDER BY` for the first `SELECT` sub-query</dd>
+  <dd>Default variable name of the default <code>ORDER BY</code> for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:defaultDesc</dt>
-  <dd>Default value of `DESC` on `ORDER BY` for the first `SELECT` sub-query. `true` means `DESC` is set.</dd>
+  <dd>Default value of <code>DESC</code> on <code>ORDER BY</code> for the first <code>SELECT</code> sub-query. <code>true</code> means <code>DESC</code> is set.</dd>
   <dt>gp:lang</dt>
-  <dd>Content language as `rdf:langString`</dd>
+  <dd>Content language as <code>rdf:langString</code></dd>
   <dt>gp:cacheControl</dt>
   <dd>Value of the HTTP <code>Cache-Control</code> response header</dd>
   <dt>gp:loadClass</dt>
-  <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with `java:` URI scheme.</dd>
+  <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with <code>java:</code> URI scheme.</dd>
 </dl>
 
 HATEOAS
@@ -61,17 +61,17 @@ These properties are added by Graphity to resource descriptions to enable [HATEO
   <dt>gp:pageOf</dt>
   <dd>Links page resource to its container resource</dd>
   <dt>gp:constructorOf</dt>
-  <dd>Constructor resource that includes result of the `gp:template` `CONSTRUCT` query</dd>
+  <dd>Constructor resource that includes result of the <code>gp:template</code> <code>CONSTRUCT</code> query</dd>
   <dt>gp:mode</dt>
-  <dd>Processor mode (e.g. `gp:ConstructMode`)</dd>
+  <dd>Processor mode (e.g. <code>gp:ConstructMode</code>)</dd>
   <dt>gp:limit</dt>
-  <dd>`LIMIT` modifier value for the first `SELECT` sub-query</dd>
+  <dd><code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:defaultOffset</dt>
-  <dd>`LIMIT` modifier value for the first `SELECT` sub-query</dd>
+  <dd><code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:defaultOrderBy</dt>
-  <dd>Variable name of the default `ORDER BY` for the first `SELECT` sub-query</dd>
+  <dd>Variable name of the default <code>ORDER BY</code> for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:defaultDesc</dt>
-  <dd>If `true`, sets `DESC` on `ORDER BY` for the first `SELECT` sub-query</dd>
+  <dd>If <code>true</code>, sets <code>DESC</code> on <code>ORDER BY</code> for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:lang</dt>
   <dd>If `true`, sets `DESC` on `ORDER BY` for the first `SELECT` sub-query</dd>
   <dt>gp:cacheControl</dt>
