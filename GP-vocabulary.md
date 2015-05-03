@@ -28,11 +28,11 @@ Class annotation
 These properties can be used on [resource template](Templates#resource-templates) classes:
 <dl>
   <dt>gp:query</dt>
-  <dd>SPIN query to retrieve resource description (`DESCRIBE` or `CONSTRUCT`)</dd>
+  <dd>SPIN query to retrieve resource description (<code>DESCRIBE</code> or <code>CONSTRUCT</code>)</dd>
   <dt>gp:update</dt>
   <dd>SPIN update to remove resource description</dd>
   <dt>gp:template</dt>
-  <dd>SPIN query to construct instance template (`CONSTRUCT`)</dd>
+  <dd>SPIN query to construct instance template (<code>CONSTRUCT</code>)</dd>
   <dt>gp:uriTemplate</dt>
   <dd>URI template for resource matching (JAX-RS syntax)</dd>
   <dt>gp:skolemTemplate</dt>
