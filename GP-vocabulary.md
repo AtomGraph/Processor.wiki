@@ -8,7 +8,7 @@ Properties
 System
 ------
 
-Some are used in `Configuration`, some in Graphity Client XSLT?
+Some are used in [Configuration](Configuration), some in Graphity Client XSLT?
 
 <dl>
   <dt>gp:sitemap</dt>
