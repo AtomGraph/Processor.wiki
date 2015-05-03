@@ -64,8 +64,6 @@ These properties are added by Graphity to resource descriptions to enable [HATEO
   <dd>Links page resource to its container resource</dd>
   <dt>gp:constructorOf</dt>
   <dd>Links constructor resource to its container</dd>
-  <dt>gp:mode</dt>
-  <dd>RDF description mode (e.g. <code>gp:ConstructMode</code>)</dd>
   <dt>gp:limit</dt>
   <dd><code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:offset</dt>
@@ -76,8 +74,8 @@ These properties are added by Graphity to resource descriptions to enable [HATEO
   <dd>If <code>true</code>, sets <code>DESC</code> on <code>ORDER BY</code> for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:slug</dt>
   <dd>A string that will be used to build URI from template such as <code>/{slug}</code></dd>
-  <dt>gp:loadClass</dt>
-  <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with 'java:' URI scheme.</dd>
+  <dt>gp:mode</dt>
+  <dd>RDF description mode (e.g. <code>gp:ConstructMode</code>)</dd>
 </dl>
 
 Classes
