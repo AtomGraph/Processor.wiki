@@ -22,6 +22,18 @@ System
 Class annotation
 ----------------
 
+<dl>
+  <dt>gp:sitemap</dt>
+  <dd>Application sitemap</dd>
+  <dd>OWL ontology with resource classes (templates)</dd>
+  <dt>gp:baseUri</dt>
+  <dd>Base URI of the application</dd>
+  <dt>gp:absolutePath</dt>
+  <dd>Absolute path of the request URI</dd>
+  <dt>gp:requestUri</dt>
+  <dd>Request URI</dd>
+</dl>
+
 HATEOAS
 -------
 
