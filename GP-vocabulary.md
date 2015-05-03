@@ -63,21 +63,19 @@ These properties are added by Graphity to resource descriptions to enable [HATEO
   <dt>gp:pageOf</dt>
   <dd>Links page resource to its container resource</dd>
   <dt>gp:constructorOf</dt>
-  <dd>Constructor resource that includes result of the <code>gp:template</code> <code>CONSTRUCT</code> query</dd>
+  <dd>Links constructor resource to its container</dd>
   <dt>gp:mode</dt>
-  <dd>Processor mode (e.g. <code>gp:ConstructMode</code>)</dd>
+  <dd>RDF description mode (e.g. <code>gp:ConstructMode</code>)</dd>
   <dt>gp:limit</dt>
   <dd><code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
-  <dt>gp:defaultOffset</dt>
-  <dd><code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
-  <dt>gp:defaultOrderBy</dt>
+  <dt>gp:offset</dt>
+  <dd><code>OFFSET</code> modifier value for the first <code>SELECT</code> sub-query</dd>
+  <dt>gp:orderBy</dt>
   <dd>Variable name of the default <code>ORDER BY</code> for the first <code>SELECT</code> sub-query</dd>
-  <dt>gp:defaultDesc</dt>
+  <dt>gp:desc</dt>
   <dd>If <code>true</code>, sets <code>DESC</code> on <code>ORDER BY</code> for the first <code>SELECT</code> sub-query</dd>
-  <dt>gp:lang</dt>
-  <dd>If `true`, sets `DESC` on `ORDER BY` for the first `SELECT` sub-query</dd>
-  <dt>gp:cacheControl</dt>
-  <dd>Value of the HTTP <code>Cache-Control</code> response header</dd>
+  <dt>gp:slug</dt>
+  <dd>A string that will be used to build URI from template such as <code>/{slug}</code></dd>
   <dt>gp:loadClass</dt>
   <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with 'java:' URI scheme.</dd>
 </dl>
