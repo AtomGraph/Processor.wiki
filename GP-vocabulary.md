@@ -36,7 +36,8 @@ These properties can be used on [resource template](Templates#resource-templates
   <dt>gp:uriTemplate</dt>
   <dd>URI template for resource matching (JAX-RS syntax)</dd>
   <dt>gp:skolemTemplate</dt>
-  <dd>Container-relative URI template for blank node skolemization (JAX-RS syntax)</dd>
+  <dd>Container-relative URI template for blank node skolemization</dd>
+  <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
   <dt>gp:defaultLimit</dt>
   <dd>Default <code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:defaultOffset</dt>
