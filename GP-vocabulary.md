@@ -35,7 +35,8 @@ These properties can be used on [resource template](Templates#resource-templates
   <dd>SPIN query to construct instance template (<code>CONSTRUCT</code>)</dd>
   <dd>See also <a href="http://spinrdf.org/spin.html#spin-constructors">SPIN Constructors</a>.
   <dt>gp:uriTemplate</dt>
-  <dd>URI template for resource matching (JAX-RS syntax)</dd>
+  <dd>URI template for resource matching</dd>
+  <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
   <dt>gp:skolemTemplate</dt>
   <dd>Container-relative URI template for blank node skolemization</dd>
   <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
