@@ -25,7 +25,8 @@ Here's the map of Graphity Processor API:
       <td>every <code>foaf:Document</code> gets <code>sioc:has_container &lt;target&gt;</code>
       <td rowspan="2"><code>INSERT DATA</code></td>
       <td rowspan="2">default</td>
-      <td rowspan="2"><samp>303 See Other</samp></td>
+      <td rowspan="2"><samp>303 See Other</samp> if success<br/>
+<samp>400 Bad Request</samp> if constraint validation</td>
     </tr>
     <tr>
       <td><code>gp:Item</code></td>
