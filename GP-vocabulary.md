@@ -81,3 +81,33 @@ These properties are added by Graphity to resource descriptions to enable [HATEO
 
 Classes
 =======
+
+<dl>
+  <dt>gp:Application</dt>
+  <dd>Graphity Processor application</dd>
+  <dt>gp:Sitemap</dt>
+  <dd>A class of sitemap ontologies</dd>
+  <dt>gp:Template</dt>
+  <dd>A class of RDF resources that share the same URI template and SPARQL query template</dd>
+  <dt>gp:Page</dt>
+  <dd>A class of RDF resources that are container pages</dd>
+  <dt>gp:Constructor</dt>
+  <dd>A class of RDF resources that are container/item constructors</dd>
+</dl>
+
+Resource templates
+==================
+
+<dl>
+  <dt>gp:Space</dt>
+  <dd>Application space that all resources belong to (usually also root container)</dd>
+  <dd>Subclass of <code>sioc:Space</code></dd>
+  <dt>gp:Container</dt>
+  <dd>First-level container</dd>
+  <dd>Subclass of <code>sioc:Container</code></dd>
+  <dt>gp:Item</dt>
+  <dd>Child item of a first-level container</dd>
+  <dd>Subclass of <code>sioc:Item</code></dd>
+  <dt>gp:Topic</dt>
+  <dd>Topic resource for a <code>gp:Item</code></dd>
+</dl>
