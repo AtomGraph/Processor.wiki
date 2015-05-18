@@ -9,7 +9,7 @@ triplestore-backed system, the same SPARQL query pattern. The webapp ontology (w
 a lack of better term) contains [resource templates](Templates) that map URI templates to SPARQL query templates and are used for request matching and response building. [SPIN - SPARQL Syntax](http://spinrdf.org/sp.html) by
 [TopQuadrant](http://www.topquadrant.com) is used to express SPARQL queries and their templates as RDF.
 
-You can find more details in [Linked Data Processor specification](Linked-Data-Processor-specification).
+Instance data is queried either from a local file or a remote SPARQL endpoint. There is one sitemap and dataset per application, and dataset instances should be aligned with sitemap templates.
 
 Dependencies
 ------------
