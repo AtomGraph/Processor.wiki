@@ -60,7 +60,7 @@ By convention, the slashes in the URI structure mark a SIOC parent/children rela
 Sitemap
 -------
 
-In the sitemap ontology, the template for the parent/child relationships is expressed using `rdfs:subClassOf` and `owl:Restriction`s. Here is an example from the [Graphity Processor vocabulary]() with hierarchy-related properties only:
+In the sitemap ontology, the template for the parent/child relationships is expressed using `rdfs:subClassOf` and `owl:Restriction`s. Here is an example from the [Graphity Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) with hierarchy-related properties only:
 
 ```
 @base           <http://graphity.org/gp>
