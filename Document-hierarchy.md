@@ -63,7 +63,7 @@ Sitemap
 In the sitemap ontology, the template for the parent/child relationships is expressed using `rdfs:subClassOf` and `owl:Restriction`s. Here is an example from the [Graphity Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) with hierarchy-related properties only:
 
 ```
-@base           <http://graphity.org/gp>
+@base           <http://graphity.org/gp> .
 
 <#Space> a rdfs:Class, owl:Class, <#Template> ;
     rdfs:subClassOf foaf:Document, sioc:Space, sioc:Container, <#Container> ;
