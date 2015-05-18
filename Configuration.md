@@ -10,6 +10,15 @@ Each GP application is also JAX-RS application and must have a configured entry 
             <param-value>org.graphity.processor.ApplicationBase</param-value>
         </init-param>
 
+Data source
+-----------
+
+Graphity Processor can either:
+* read data from a file (within or outside the webapp). That is configured using `http://graphity.org/gp#datasetLocation`.
+* read data from a remote SPARQL service. That is configured using `http://www.w3.org/ns/sparql-service-description#endpoint` and `http://graphity.org/gp#graphStore`. If the service uses HTTP Basic authentication, credentials can be supplied using `http://jena.hpl.hp.com/Service#queryAuthUser` and `http://jena.hpl.hp.com/Service#queryAuthPwd`.
+
+_Do not confuse the dataset with the sitemap._ Sitemap is the blueprint of application structure containing URI and SPARQL templates. Dataset or SPARQL endpoint is where the instance data is queried from. The instance types should be aligned with sitemap classes.
+
 Currently supported parameters
 ------------------------------
 
@@ -19,6 +28,8 @@ Each parameter is declared as `<init-param>` under `<servlet>`, for example:
             <param-name>http://graphity.org/gp#datasetLocation</param-name>
             <param-value>/org/graphity/client/dataset/dataset.trig</param-value>
         </init-param>
+
+_You should always specify a full absolute URI in `<param-name>`._
 
 <dl>
   <dt><samp>http://graphity.org/gp#datasetLocation</samp></dt>
