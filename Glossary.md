@@ -1,0 +1,15 @@
+<dl>
+  <dt>sitemap</dt>
+  <dd>OWL ontology containing <code>gp:Template</code> classes which combine URI and SPIN templates and other annotations. When Linked Data is requested, Graphity Processor interprets the sitemap and responds by querying data from/writing data into the dataset.</dd>
+  <dd>Sitemap is <a href="Configuration">configured in <code>web.xml</code></a>.</dd>
+  <dt>dataset</dt>
+  <dd>A file containing instance data (ABox) of the application. Instance types should be aligned with sitemap types.</dd>
+  <dd>Dataset is <a href="Configuration">configured in <code>web.xml</code></a>.</dd>
+  <dt>service</dt>
+  <dd>A service containing instance data (ABox) of the application and implementing SPARQL 1.1 Protocol and optionally Graph Store Protocol. Instance types should be aligned with sitemap types.</dd>
+  <dd>Service is <a href="Configuration">configured in <code>web.xml</code></a>.</dd>
+  <dt>constraint</dt>
+  <dd>SPIN constraints are part of the sitemap, attached to <a href="Templates">resource templates</a>. They validate all write requests with RDF data payload. If the data is valid, processing continues to skolemization. Otherwise, <samp>400 Bad Request</samp> with violations details is returned.</dd>
+  <dt>skolemization</dt>
+  <dd>The process of building URIs for blank nodes using URI skolemization templates of <a href="Templates">resource templates</a>.</dd>
+</dl>
