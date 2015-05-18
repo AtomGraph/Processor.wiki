@@ -40,8 +40,8 @@ In the dataset, a structure of this wiki could be described like this:
 ```
 And so on, deeper down into the container hierarchy where items are leaves - a parent/child relationship just like with folders and files in a file system.
 
-Hierarchy
----------
+Resource tree
+-------------
 
 Here the example above is depicted as a resource tree, with resource URIs relative to their parents':
 
