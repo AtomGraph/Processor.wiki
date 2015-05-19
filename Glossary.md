@@ -3,7 +3,7 @@
   <dd>OWL ontology containing <code>gp:Template</code> classes which combine URI and SPIN templates and other annotations. When Linked Data is requested, Graphity Processor interprets the sitemap and responds by querying data from/writing data into the dataset.</dd>
   <dd>Sitemap is <a href="Configuration">configured in <code>web.xml</code></a>.</dd>
   <dt>dataset</dt>
-  <dd>A file containing instance data (ABox) of the application. Instance types should be aligned with sitemap types and <a hrer="Document-hierarchy">document hierarchy</a>.</dd>
+  <dd>A file containing instance data (ABox) of the application. Instance types should be aligned with sitemap types and <a href="Document-hierarchy">document hierarchy</a>.</dd>
   <dd>Dataset is <a href="Configuration">configured in <code>web.xml</code></a>.</dd>
   <dt>service</dt>
   <dd>A service containing instance data (ABox) of the application and implementing SPARQL 1.1 Protocol and optionally Graph Store Protocol. Instance types should be aligned with sitemap types.</dd>
