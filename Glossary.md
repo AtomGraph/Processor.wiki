@@ -11,5 +11,5 @@
   <dt>constraint</dt>
   <dd>SPIN constraints are part of the sitemap, attached to <a href="Templates">resource templates</a>. They validate all write requests with RDF data payload. If the data is valid, processing continues to skolemization. Otherwise, <samp>400 Bad Request</samp> with violations details is returned.</dd>
   <dt>skolemization</dt>
-  <dd>The process of building URIs for blank nodes durin <a href="Data-input">data input</a> using URI skolemization templates of <a href="Templates">resource templates</a>.</dd>
+  <dd>The process of building URIs for blank nodes during <a href="Data-input">data input</a> using URI skolemization templates of <a href="Templates">resource templates</a>.</dd>
 </dl>
