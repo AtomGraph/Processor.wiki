@@ -7,6 +7,7 @@ In the dataset, a structure of this wiki could be described like this:
 
 ```
   @base         <https://github.com/Graphity/> .
+
   @prefix gp:	<http://graphity.org/gp#> .
   @prefix foaf: <http://xmlns.com/foaf/0.1/> .
   @prefix sioc:	<http://rdfs.org/sioc/ns#> .
@@ -39,6 +40,28 @@ In the dataset, a structure of this wiki could be described like this:
     sioc:has_container <graphity-processor> .
 ```
 And so on, deeper down into the container hierarchy where items are leaves - a parent/child relationship just like with folders and files in a file system.
+
+Abstract concepts and physical things
+-------------------------------------
+
+Abstract concepts and things that cannot be directly accessed over HTTP but can still be described in RDF documents can be attached to the document hierarchy using `foaf:isPrimaryTopicOf` and `foaf:primaryTopic` properties:
+
+```
+  @base         <https://github.com/Graphity/> .
+
+  @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+  @prefix doap: <http://usefulinc.com/ns/doap#> .
+  @prefix dct:  <http://purl.org/dc/terms/> .
+  @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+  <> a foaf:Document ;
+    foaf:primaryTopic <#project> .
+
+  <#project> a doap:Project ;
+    dct:created "2011-09-13"^^xsd:date ;
+    foaf:isPrimaryTopicOf <> .
+
+```
 
 Resource tree
 -------------
