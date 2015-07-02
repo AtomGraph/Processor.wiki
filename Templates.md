@@ -1,4 +1,4 @@
-Resource templates
+Linked Data templates
 ------------------
 
 Graphity sitemap ontology contains resource templates expressed in RDF/OWL. Resource template defines a class of resources that:
