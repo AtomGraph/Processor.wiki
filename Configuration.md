@@ -34,8 +34,10 @@ _You should always specify a full absolute URI in `<param-name>`._
 <dl>
   <dt><samp>http://graphity.org/gp#datasetLocation</samp></dt>
   <dd>Location of the RDF quad file which will be served as the webapp's dataset. Relative to the <a href="../blob/master/src/main/resources/">src/main/resources</a> folder</dd>
-  <dt><samp>http://graphity.org/gp#sitemap</samp></dt>
+  <dt><samp>http://graphity.org/gp#ontology</samp></dt>
   <dd>URI for sitemap OWL ontology for this application. Needs to refer to <samp>owl:Ontology</samp> instance, not the ontology file. Can be mapped to a local file using <a href="../blob/master/src/main/resources/location-mapping.n3">location-mapping.n3</a>.</dd>
+  <dt><samp>http://graphity.org/gp#sitemapRules</samp></dt>
+  <dd>A string with <a href="https://jena.apache.org/documentation/inference/#rules">Jena rules</a>. The rules will be used to add inference to the sitemap model. The default rules are configured for annotation inheritance on resource templates.</dd>
   <dt><samp>http://graphity.org/gp#cacheSitemap</samp></dt>
   <dd>Boolean value indicating whether the sitemap ontology is cached in OntDocumentManager. <code>true</code> by default. Turning caching off is useful when testing or debugging the sitemap.</dd>
   <dt><samp>http://www.w3.org/ns/sparql-service-description#endpoint</samp></dt>
