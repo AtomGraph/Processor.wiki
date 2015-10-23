@@ -7,7 +7,7 @@ Each GP application is also JAX-RS application and must have a configured entry 
 
         <init-param>
             <param-name>javax.ws.rs.Application</param-name>
-            <param-value>org.graphity.processor.ApplicationBase</param-value>
+            <param-value>org.graphity.processor.Application</param-value>
         </init-param>
 
 Data source
