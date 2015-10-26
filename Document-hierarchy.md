@@ -13,7 +13,7 @@ In the dataset, a structure of this wiki could be described like this:
   @prefix sioc:	<http://rdfs.org/sioc/ns#> .
 
   # webapp root resource
-  <> a foaf:Document, gp:Container, gp:Space, sioc:Container, sioc:Space .
+  <> a foaf:Document, gp:Container, sioc:Container, sioc:Space .
 
   # 1st level container
   <graphity-client> a foaf:Document, gp:Container, sioc:Container ;
@@ -88,20 +88,14 @@ In the sitemap ontology, the template for the parent/child relationships is expr
 ```
 @base           <http://graphity.org/gp> .
 
-<#Space> a rdfs:Class, owl:Class, <#Template> ;
-    rdfs:subClassOf foaf:Document, sioc:Space, sioc:Container, <#Container> ;
-     rdfs:label "Space" ;
-     rdfs:comment "Application space that all resources belong to (usually also root container)" ;
-     rdfs:isDefinedBy <#> .
-
 <#Container> a rdfs:Class, owl:Class, <#Template> ;
     rdfs:subClassOf foaf:Document, sioc:Container ,
         [ a owl:Restriction ;
             owl:onProperty sioc:has_parent ;
-            owl:allValuesFrom <#Space>
+            owl:allValuesFrom <#Container>
         ] ;
     rdfs:label "Container" ;
-    rdfs:comment "First-level container" ;
+    rdfs:comment "Container that can have other containers and items as children" ;
     rdfs:isDefinedBy <#> .
 
 <#Item> a rdfs:Class, owl:Class, <#Template> ;
@@ -111,6 +105,6 @@ In the sitemap ontology, the template for the parent/child relationships is expr
             owl:allValuesFrom <#Container>
         ] ;
     rdfs:label "Item" ;
-    rdfs:comment "Child item of a first-level container" ;
+    rdfs:comment "Child item of a container" ;
     rdfs:isDefinedBy <#> .
 ```
