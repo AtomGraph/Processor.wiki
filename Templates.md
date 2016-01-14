@@ -37,7 +37,7 @@ In this example, resource's URI template is `/resources/labelled`, defined using
     }"""^^xsd:string .
 
 
-During [request processing](How-Graphity-Processor-works) in GP, if a resource with relative URI `/resources/labelled` (relativized against webapps base URI) is requested, the SPIN query will be built with `gp:defaultLimit` and `gp:defaultOrderBy` modifier values and executed:
+During [request processing](How-Graphity-Processor-works) in GP, if a resource with relative URI `/resources/labelled` (relativized against webapp's base URI) is requested, the SPIN query will be built with `gp:defaultLimit` and `gp:defaultOrderBy` modifier values and executed:
 
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
