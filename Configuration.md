@@ -3,7 +3,7 @@ Graphity Processor is configured in [web.xml](../blob/master/src/main/webapp/WEB
 JAX-RS application
 ------------------
 
-Each GP application is also JAX-RS application and must have a configured entry class (either `ApplicationBase` from Graphity Processor or its subclass):
+Each GP application is also JAX-RS application and must have a configured entry class (either `Application` from Graphity Processor or its subclass):
 
         <init-param>
             <param-name>javax.ws.rs.Application</param-name>
