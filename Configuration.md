@@ -25,8 +25,8 @@ Currently supported parameters
 Each parameter is declared as `<init-param>` under `<servlet>`, for example:
 
         <init-param>
-            <param-name>http://graphity.org/gp#datasetLocation</param-name>
-            <param-value>/org/graphity/client/dataset/dataset.trig</param-value>
+            <param-name>http://graphity.org/gp#dataset</param-name>
+            <param-value>/org/graphity/processor/dataset/dataset.trig</param-value>
         </init-param>
 
 _You should always specify a full absolute URI in `<param-name>`._
