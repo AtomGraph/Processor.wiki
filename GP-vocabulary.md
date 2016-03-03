@@ -31,9 +31,6 @@ These properties can be used on [resource template](Templates#resource-templates
   <dd>SPIN query to retrieve resource description (<code>DESCRIBE</code> or <code>CONSTRUCT</code>)</dd>
   <dt>gp:update</dt>
   <dd>SPIN update to remove resource description</dd>
-  <dt>gp:template</dt>
-  <dd>SPIN query to construct instance template (<code>CONSTRUCT</code>)</dd>
-  <dd>See also <a href="http://spinrdf.org/spin.html#spin-constructors">SPIN Constructors</a>.
   <dt>gp:uriTemplate</dt>
   <dd>URI template for resource matching</dd>
   <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
@@ -56,6 +53,15 @@ These properties can be used on [resource template](Templates#resource-templates
   <dd>Indicates the Java class that will handle requests matched by this template. Needs to start with <code>java:</code> URI scheme.</dd>
 </dl>
 
+Additionally, these properties from the <a href="http://spinrdf.org/spin.html">SPIN vocabulary</a> are supported.
+
+<dl>
+  <dt>spin:constructor</dt>
+  <dd><a href="http://spinrdf.org/spin.html#spin-constructors">SPIN constructor</a> query (<code>CONSTRUCT</code>)</dd>
+  <dt>spin:constraint</dt>
+  <dd><a href="http://spinrdf.org/spin.html#spin-constraints">SPIN constraint</a> query</dd>
+</dl>
+
 HATEOAS
 -------
 
@@ -75,8 +81,6 @@ These properties are added by Graphity to resource descriptions to enable [HATEO
   <dd>If <code>true</code>, sets <code>DESC</code> on <code>ORDER BY</code> for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:slug</dt>
   <dd>A string that will be used to build URI from template such as <code>/{slug}</code></dd>
-  <dt>gp:mode</dt>
-  <dd>RDF description mode (e.g. <code>gp:ConstructMode</code>)</dd>
 </dl>
 
 Classes
@@ -85,7 +89,7 @@ Classes
 <dl>
   <dt>gp:Application</dt>
   <dd>Graphity Processor application</dd>
-  <dt>gp:Sitemap</dt>
+  <dt>gp:Ontology</dt>
   <dd>A class of sitemap ontologies</dd>
   <dt>gp:Template</dt>
   <dd>A class of RDF resources that share the same URI template and SPARQL query template</dd>
@@ -99,15 +103,10 @@ Resource templates
 ==================
 
 <dl>
-  <dt>gp:Space</dt>
-  <dd>Application space that all resources belong to (usually also root container)</dd>
-  <dd>Subclass of <code>sioc:Space</code></dd>
   <dt>gp:Container</dt>
-  <dd>First-level container</dd>
+  <dd>Resource container</dd>
   <dd>Subclass of <code>sioc:Container</code></dd>
   <dt>gp:Item</dt>
-  <dd>Child item of a first-level container</dd>
+  <dd>Item resource</dd>
   <dd>Subclass of <code>sioc:Item</code></dd>
-  <dt>gp:Topic</dt>
-  <dd>Topic resource for a <code>gp:Item</code></dd>
 </dl>
