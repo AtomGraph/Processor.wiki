@@ -11,7 +11,7 @@ System
 Some are used in [Configuration](Configuration), some in Graphity Client XSLT?
 
 <dl>
-  <dt>gp:sitemap</dt>
+  <dt>gp:ontology</dt>
   <dd>Application sitemap</dd>
   <dd>OWL ontology with resource classes (templates)</dd>
   <dt>gp:baseUri</dt>
