@@ -14,7 +14,7 @@ Data source
 -----------
 
 Graphity Processor can either:
-* read data from a file (within or outside the webapp). That is configured using `http://graphity.org/gp#datasetLocation`.
+* read data from a file (within or outside the webapp). That is configured using `http://graphity.org/gp#dataset`.
 * read data from a remote SPARQL service. That is configured using `http://www.w3.org/ns/sparql-service-description#endpoint` and `http://graphity.org/gp#graphStore`. If the service uses HTTP Basic authentication, credentials can be supplied using `http://jena.hpl.hp.com/Service#queryAuthUser` and `http://jena.hpl.hp.com/Service#queryAuthPwd`.
 
 _Do not confuse the dataset with the sitemap._ Sitemap is the blueprint of application structure containing URI and SPARQL templates. Dataset or SPARQL endpoint is where the instance data is queried from. The instance types should be aligned with sitemap classes.
@@ -32,7 +32,7 @@ Each parameter is declared as `<init-param>` under `<servlet>`, for example:
 _You should always specify a full absolute URI in `<param-name>`._
 
 <dl>
-  <dt><samp>http://graphity.org/gp#datasetLocation</samp></dt>
+  <dt><samp>http://graphity.org/gp#dataset</samp></dt>
   <dd>Location of the RDF quad file which will be served as the webapp's dataset. Relative to the <a href="../blob/master/src/main/resources/">src/main/resources</a> folder</dd>
   <dt><samp>http://graphity.org/gp#ontology</samp></dt>
   <dd>URI of the principal OWL ontology for this application. Needs to refer to <samp>owl:Ontology</samp> instance, not the ontology file. Can be mapped to a local file using <a href="../blob/master/src/main/resources/location-mapping.n3">location-mapping.n3</a>.</dd>
