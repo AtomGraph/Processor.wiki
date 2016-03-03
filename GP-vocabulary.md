@@ -67,6 +67,8 @@ HATEOAS
 
 These properties are added by Graphity to resource descriptions to enable [HATEOAS](http://en.wikipedia.org/wiki/HATEOAS) state transitions over HTTP:
 <dl>
+  <dt>gp:forClass</dt>
+  <dd>Links to constructor resource for the specified class</dd>
   <dt>gp:pageOf</dt>
   <dd>Links page resource to its container resource</dd>
   <dt>gp:constructorOf</dt>
