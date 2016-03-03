@@ -12,7 +12,7 @@ Some are used in [Configuration](Configuration), some in Graphity Client XSLT?
 
 <dl>
   <dt>gp:ontology</dt>
-  <dd>Application sitemap</dd>
+  <dd>Application ontology</dd>
   <dd>OWL ontology with resource classes (templates)</dd>
   <dt>gp:baseUri</dt>
   <dd>Base URI of the application</dd>
