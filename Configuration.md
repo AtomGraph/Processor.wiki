@@ -10,7 +10,7 @@ Each GP application is also JAX-RS application and must have a configured entry 
             <param-value>org.graphity.processor.Application</param-value>
         </init-param>
 
-This part of configuration is required for the [deployment of JAX-RS application subclass on a Servlet container](https://jsr311.java.net/nonav/releases/1.1/spec/spec.html).
+This part of configuration is required for the [deployment of JAX-RS application subclass on a Servlet container](https://jsr311.java.net/nonav/releases/1.1/spec/spec3.html#x3-160002.3.2).
 
 Data source
 -----------
