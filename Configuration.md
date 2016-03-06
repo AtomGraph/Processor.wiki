@@ -17,7 +17,7 @@ Graphity Processor can either:
 * read data from a file (within or outside the webapp). That is configured using `http://graphity.org/gp#dataset`.
 * read data from a remote SPARQL service. That is configured using `http://www.w3.org/ns/sparql-service-description#endpoint` and `http://graphity.org/gp#graphStore`. If the service uses HTTP Basic authentication, credentials can be supplied using `http://jena.hpl.hp.com/Service#queryAuthUser` and `http://jena.hpl.hp.com/Service#queryAuthPwd`.
 
-_Do not confuse the dataset with the sitemap._ Sitemap is the blueprint of application structure containing URI and SPARQL templates. Dataset or SPARQL endpoint is where the instance data is queried from. The instance types should be aligned with sitemap classes.
+_Do not confuse the dataset with the sitemap._ Sitemap is the blueprint of application structure containing URI and SPARQL templates (<a href="https://en.wikipedia.org/wiki/Tbox">TBox</a>). Dataset or SPARQL endpoint is where the instance data is queried from (<a href="https://en.wikipedia.org/wiki/Abox">ABox</a>). The instance types should be aligned with sitemap classes.
 
 Currently supported parameters
 ------------------------------
