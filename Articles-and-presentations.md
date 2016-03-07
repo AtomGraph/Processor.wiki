@@ -5,3 +5,4 @@ Articles about Graphity:
 Presentations about Graphity:
 * [Linked Data Templates](https://docs.google.com/presentation/d/1GQnh_AbKYtejPuxcAZ4aZztrzDFAqh5Japan4Fth7b0/edit?usp=sharing). [Share-PSI 2.0 workshop, Berlin](https://www.w3.org/2013/share-psi/workshop/berlin/). 26 November 2015.
 * [Graphity: Linked Data platform for Danish Newspapers](https://docs.google.com/presentation/d/1A4_U9fD0-NbiVgnDsAo1k0FQDSYjbtJG9ffOUS_P_cQ/edit?usp=sharing). [Semantic Web in Libraries](http://swib.org/swib14/). 2 December 2014.
+* [Danish Newspapers Registry. From Printed Books to Linked Data](https://docs.google.com/presentation/d/1dyHCnE2w-dbWWnFCErsMKGHJtOD125pwuwOqjdqdHsA/edit?usp=sharing). [Linked Data in Sweden](http://medea.mah.se/2014/03/lankade-data-i-sverige-2014/). 13 March 2014.
