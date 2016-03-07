@@ -1,0 +1,7 @@
+Articles about Graphity:
+* [Graphity: generic processor for declarative Linked Data applications](http://ceur-ws.org/Vol-1320/paper_30.pdf). [Semantic Web Applications and Tools for Life Sciences. 10 December 2014.](http://www.swat4ls.org/workshops/berlin2014/)
+* [Graphity – A Generic Linked Data Platform](https://www.w3.org/2011/09/LinkedData/ledp2011_submission_1.pdf). Linked Enterprise Data Patterns W3C workshop. 7 December 2011.
+
+Presentations about Graphity:
+* [Linked Data Templates](https://docs.google.com/presentation/d/1GQnh_AbKYtejPuxcAZ4aZztrzDFAqh5Japan4Fth7b0/edit?usp=sharing). [Share-PSI 2.0 workshop, Berlin. November 26, 2015.](https://www.w3.org/2013/share-psi/workshop/berlin/)
+* [Graphity: Linked Data platform for Danish Newspapers](https://docs.google.com/presentation/d/1A4_U9fD0-NbiVgnDsAo1k0FQDSYjbtJG9ffOUS_P_cQ/edit?usp=sharing). [Semantic Web in Libraries. 2 December 2014.](http://swib.org/swib14/)
