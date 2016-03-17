@@ -120,8 +120,8 @@ _:thing a a owl:Thing ;
 
 while processing a sitemap with the following triples
 ```
-gp:Item gp:skolemTemplate "{primaryTopic.label}" # fake property path, using local names only` 
-owl:Thing gp:skolemTemplate "{label}"
+gp:Item gp:skolemTemplate "{primaryTopic.label}" . # fake property path, using local names only` 
+owl:Thing gp:skolemTemplate "{label}" .
 ```
 yields following result which is ready to be stored in the triplestore:
 ```
