@@ -88,7 +88,7 @@ gp:Item a rdfs:Class, owl:Class, gp:Template ;
 	    sp:arg2 gp:slug
 	] .
 ```
-and the following `POST` or `PUT` request body:
+and the following `POST` request body:
 
 ```
 @prefix gp:     <http://graphity.org/gp#> .
@@ -100,23 +100,36 @@ The request will be rejected, as the `_:item` resource has `gp:Item` type but do
 Blank node skolemization
 ------------------------
 
-Blank nodes in `POST` OR `PUT` request payload are skolemized, i.e. renamed into URI resources. A special URI template value is defined on a resource template using `gp:skolemTemplate`. Variable names in the template map to property local names in the blank node resource description, and property values are bound to the variables during URI building.
+Blank nodes in `POST` request payload are skolemized, i.e. renamed into URI resources. A special URI template value is defined on a resource template using `gp:skolemTemplate`. Variable names in the template map to property local names in the blank node resource description, and property values are bound to the variables during URI building. They may have to be percent-escaped (using `%`) if they contain [reserved characters](https://en.wikipedia.org/wiki/Percent-encoding#Percent-encoding_reserved_characters).
 
 Resources that are do not have `foaf:Document` type (e.g. denoting `foaf:Person` or `skos:Concept` that is the topic of the document) are skolemized using the document URI template, and `#this` fragment identifier is added.
 After a relative URI is built from the template, it is resolved against the request URI and becomes absolute.
 Only resources with types `rdfs:definedBy` the sitemap ontology are skolemized, unmatched bnodes are left untouched. 
 
-For example, using `gp:Item gp:skolemTemplate "/{slug}"` as the URI template and `http://localhost:8080/graphity-client/items` as request URI, skolemizing the following request body with a URI template `/items/{slug}`
+For example, using `http://localhost:8080/graphity-client/items/` as `POST` request URI, skolemizing the following request body
 ```
 @prefix gp:     <http://graphity.org/gp#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 
-_:item a gp:Item ;
-  gp:slug "42" .
+_:item a gp:Item, foaf:Document ;
+  foaf:primaryTopic _:thing .
+_:thing a a owl:Thing ;
+  rdfs:label "I'm a Thing" ;
+  foaf:isPrimaryTopicOf _:item .
+```
+
+while processing a sitemap with the following triples
+```
+`gp:Item gp:skolemTemplate "{primaryTopic.label}" # fake property path, using local names only` 
+`owl:Thing gp:skolemTemplate "{label}"`
 ```
 yields following result which is ready to be stored in the triplestore:
 ```
 @prefix gp:     <http://graphity.org/gp#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 
-<http://localhost:8080/graphity-client/items/42> a gp:Item ;
-  gp:slug "42" .
+<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> a gp:Item, foaf:Document ;
+  foaf:primaryTopic <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> .
+<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> a owl:Thing ;
+  foaf:isPrimaryTopicOf <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> .
 ```
