@@ -62,4 +62,4 @@ As opposed to [AtomGraph Core configuration](../../Core/blob/master/src/main/web
 
 _At some point we might move to native RDF configuration._
 
-See also [AtomGraph Client configuration](../../graphity-client/wiki/Configuration).
+See also [AtomGraph Client configuration](../../Client/wiki/Configuration).
