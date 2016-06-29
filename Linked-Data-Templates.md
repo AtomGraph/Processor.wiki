@@ -1,7 +1,4 @@
-Linked Data templates
-------------------
-
-Graphity sitemap ontology contains resource templates expressed in RDF/OWL. Resource template defines a class of resources that:
+AtomGraph sitemap ontology contains Linked Data Templates expressed in RDF/OWL. Resource template defines a class of resources that:
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from the same SPARQL query
 
@@ -37,7 +34,7 @@ In this example, resource's URI template is `/resources/labelled`, defined using
     }"""^^xsd:string .
 
 
-During [request processing](How-Graphity-Processor-works) in GP, if a resource with relative URI `/resources/labelled` (relativized against webapp's base URI) is requested, the SPIN query will be built with `gp:defaultLimit` and `gp:defaultOrderBy` modifier values and executed:
+During [request processing](How-AtomGraph-Processor-works) in GP, if a resource with relative URI `/resources/labelled` (relativized against webapp's base URI) is requested, the SPIN query will be built with `gp:defaultLimit` and `gp:defaultOrderBy` modifier values and executed:
 
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
@@ -60,19 +57,19 @@ During [request processing](How-Graphity-Processor-works) in GP, if a resource w
 URI templates
 -------------
 
-Graphity Processor is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which GP is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
+AtomGraph Processor is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which GP is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
 
 Query templates
 --------------
 
-Graphity Processor is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN queries](http://spinrdf.org/sp.html#sp-Queries) using the `gp:query` property. It expects a query resource, i.e. an instance of `sp:Describe` or `sp:Construct`. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
+AtomGraph Processor is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN queries](http://spinrdf.org/sp.html#sp-Queries) using the `gp:query` property. It expects a query resource, i.e. an instance of `sp:Describe` or `sp:Construct`. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
 
 Read more about [SPIN - SPARQL Inferencing Notation](http://spinrdf.org).
 
 Query bindings
 --------------
 
-Like in SPIN API, `?this` variable has a special meaning in Graphity. When processsing SPARQL query, GP always sets values to the following variables:
+Like in SPIN API, `?this` variable has a special meaning in AtomGraph. When processsing SPARQL query, GP always sets values to the following variables:
 <dl>
   <dt>?this</dt>
   <dd>the URI of the request (<em>excluding query string</em>)</dd>
@@ -85,4 +82,4 @@ If you define a template with query `DESCRIBE ?this`, what will be executed is `
 User interface templates
 ------------------------
 
-For XSLT stylesheet support, see [Graphity Client](../../graphity-client/wiki/How-Graphity-Client-works).
+For XSLT stylesheet support, see [AtomGraph Client](../../graphity-client/wiki/How-AtomGraph-Client-works).
