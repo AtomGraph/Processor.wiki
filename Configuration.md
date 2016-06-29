@@ -1,9 +1,9 @@
-Graphity Processor is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
+AtomGraph Processor is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
 
 JAX-RS application
 ------------------
 
-Each GP application is also JAX-RS application and must have a configured entry class (either `Application` from Graphity Processor or its subclass):
+Each GP application is also JAX-RS application and must have a configured entry class (either `Application` from AtomGraph Processor or its subclass):
 
         <init-param>
             <param-name>javax.ws.rs.Application</param-name>
@@ -15,7 +15,7 @@ This part of configuration is required for the [deployment of JAX-RS application
 Data source
 -----------
 
-Graphity Processor can either:
+AtomGraph Processor can either:
 * read data from a file (within or outside the webapp). That is configured using `http://graphity.org/gp#dataset`.
 * read data from a remote SPARQL service. That is configured using `http://www.w3.org/ns/sparql-service-description#endpoint` and `http://graphity.org/gp#graphStore`. If the service uses HTTP Basic authentication, credentials can be supplied using `http://jena.hpl.hp.com/Service#queryAuthUser` and `http://jena.hpl.hp.com/Service#queryAuthPwd`.
 
@@ -55,11 +55,11 @@ e.g. <samp><a href="http://localhost:8080/service">http://localhost:8080/service
   <dt><samp>http://graphity.org/g#preemptiveAuth</samp></dt>
   <dd>If set to <samp>true</samp>, preemptive HTTP Basic authentication for SPARQL endpoint and Graph Store is enabled. In this mode, credentials are included in the request even without challenge</dd>
   <dt><samp>http://graphity.org/g#resultLimit</samp></dt>
-  <dd><samp>LIMIT</samp> value Graphity sets on <samp>SELECT</samp> queries executed against the local SPARQL endpoint, in order to limit the number of results</dd>
+  <dd><samp>LIMIT</samp> value AtomGraph sets on <samp>SELECT</samp> queries executed against the local SPARQL endpoint, in order to limit the number of results</dd>
 </dl>
 
-As opposed to [Graphity Core configuration](../../graphity-core/blob/master/src/main/webapp/WEB-INF/web.xml) which specifies <code>Cache-Control</code> response header value for the whole application, the Client allows it to be configured in the sitemap per each [resource template](Templates).
+As opposed to [AtomGraph Core configuration](../../graphity-core/blob/master/src/main/webapp/WEB-INF/web.xml) which specifies <code>Cache-Control</code> response header value for the whole application, the Client allows it to be configured in the sitemap per each [resource template](Templates).
 
 _At some point we might move to native RDF configuration._
 
-See also [Graphity Client configuration](../../graphity-client/wiki/Configuration).
+See also [AtomGraph Client configuration](../../graphity-client/wiki/Configuration).
