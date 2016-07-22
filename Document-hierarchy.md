@@ -1,4 +1,4 @@
-Graphity has a built-in document layout convention, which uses RDF classes from the [Graphity Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) and membership properties from [SIOC](http://rdfs.org/sioc/spec/).
+AtomGraph Processor does not require a specific RDF dataset layout. It includes however a useful one that extends the core [AtomGraph Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) and uses container/item membership properties from [SIOC](http://rdfs.org/sioc/spec/) to describe a resource hierarchy, which is very common in web applications and filesystems.
 
 Dataset
 -------
@@ -6,7 +6,7 @@ Dataset
 In the dataset, a structure of this wiki could be described like this:
 
 ```
-  @base         <https://github.com/Graphity/> .
+  @base         <https://github.com/AtomGraph/> .
 
   @prefix gp:	<http://graphity.org/gp#> .
   @prefix foaf: <http://xmlns.com/foaf/0.1/> .
@@ -47,7 +47,7 @@ Abstract concepts and physical things
 Abstract concepts and things that cannot be directly accessed over HTTP but can still be described in RDF documents can be attached to the document hierarchy using `foaf:isPrimaryTopicOf` and `foaf:primaryTopic` properties:
 
 ```
-  @base         <https://github.com/Graphity/> .
+  @base         <https://github.com/AtomGraph/> .
 
   @prefix foaf: <http://xmlns.com/foaf/0.1/> .
   @prefix doap: <http://usefulinc.com/ns/doap#> .
@@ -83,7 +83,7 @@ By convention, the slashes in the URI structure mark a SIOC parent/children rela
 Sitemap
 -------
 
-In the sitemap ontology, the template for the parent/child relationships is expressed using `rdfs:subClassOf` and `owl:Restriction`s. Here is an example from the [Graphity Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) with hierarchy-related properties only:
+In the sitemap ontology, the template for the parent/child relationships is expressed using `rdfs:subClassOf` and `owl:Restriction`s. Here is an example from the [AtomGraph Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) with hierarchy-related properties only:
 
 ```
 @base           <http://graphity.org/gp> .
