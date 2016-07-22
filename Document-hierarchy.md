@@ -79,32 +79,3 @@ Here the example above is depicted as a resource tree, with resource URIs relati
 ```
 All HTTP-accessible resources (which excludes hash URIs such as `<graphity-processor#this>`) are `gp:Document`s.
 By convention, the slashes in the URI structure mark a SIOC parent/children relation in RDF.
-
-Sitemap
--------
-
-In the sitemap ontology, the template for the parent/child relationships is expressed using `rdfs:subClassOf` and `owl:Restriction`s. Here is an example from the [AtomGraph Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) with hierarchy-related properties only:
-
-```
-@base           <http://graphity.org/gp> .
-
-<#Container> a rdfs:Class, owl:Class, <#Template> ;
-    rdfs:subClassOf foaf:Document, sioc:Container ,
-        [ a owl:Restriction ;
-            owl:onProperty sioc:has_parent ;
-            owl:allValuesFrom <#Container>
-        ] ;
-    rdfs:label "Container" ;
-    rdfs:comment "Container that can have other containers and items as children" ;
-    rdfs:isDefinedBy <#> .
-
-<#Item> a rdfs:Class, owl:Class, <#Template> ;
-    rdfs:subClassOf foaf:Document, sioc:Item,
-        [ a owl:Restriction ;
-            owl:onProperty sioc:has_container ;
-            owl:allValuesFrom <#Container>
-        ] ;
-    rdfs:label "Item" ;
-    rdfs:comment "Child item of a container" ;
-    rdfs:isDefinedBy <#> .
-```
