@@ -3,7 +3,7 @@ RDF input
 
 `POST` HTTP request to a `gp:Container` is used to create a new child resource, while `PUT` is used to replace existing representation. The update is done using SPARQL Update template attached to resource template using `gp:update` property. However, [Graph Store Protocol]() is often more convenient .
 
-Here's the map of Graphity Processor API:
+Here's the map of AtomGraph Processor API:
 
 <table>
   <thead>
@@ -28,13 +28,13 @@ Here's the map of Graphity Processor API:
       <td rowspan="2"><samp>303 See Other</samp> if success<br/><samp>400 Bad Request</samp> if constraint validation</td>
     </tr>
     <tr>
-      <td><code>gp:Item</code></td>
+      <td><code>gp:Document</code></td>
       <td>every <code>gp:Container</code> gets <code>sioc:has_parent &lt;target&gt;</code>
     </tr>
     <tr>
       <td rowspan="2"><samp>PUT</samp></td>
-      <td rowspan="2"><code>gp:Item</code></td>
-      <td><code>gp:Item</code></td>
+      <td rowspan="2"><code>gp:Document</code></td>
+      <td><code>gp:Document</code></td>
       <td></td>
       <td><code>DELETE</code> using <code>gp:update</code><br/>
         <code>INSERT DATA</code>
@@ -58,7 +58,7 @@ Here's the map of Graphity Processor API:
       <td rowspan="2"><samp>204 No Content</samp></td>
     </tr>
     <tr>
-      <td><code>gp:Item</code></td>
+      <td><code>gp:Document</code></td>
     </tr>
   </tbody>
 </table>
@@ -82,9 +82,9 @@ Consider the following resource class with a constraint (other properties omitte
 @prefix spin:	<http://spinrdf.org/spin#> .
 @prefix dqc:	<http://semwebquality.org/ontologies/dq-constraints#> .
 
-gp:Item a rdfs:Class, owl:Class, gp:Template ;
+gp:Document a rdfs:Class, owl:Class, gp:Template ;
     spin:constraint [ a dqc:MissingProperties ;
-	    sp:arg1 gp:Item ;
+	    sp:arg1 gp:Document ;
 	    sp:arg2 gp:slug
 	] .
 ```
@@ -93,9 +93,9 @@ and the following `POST` request body:
 ```
 @prefix gp:     <http://graphity.org/gp#> .
 
-_:item a gp:Item .
+_:item a gp:Document .
 ```
-The request will be rejected, as the `_:item` resource has `gp:Item` type but does not have the `gp:slug` property required by the SPIN constraint.
+The request will be rejected, as the `_:item` resource has `gp:Document` type but does not have the `gp:slug` property required by the SPIN constraint.
 
 Blank node skolemization
 ------------------------
@@ -111,7 +111,7 @@ For example, using `http://localhost:8080/graphity-client/items/` as `POST` requ
 @prefix gp:     <http://graphity.org/gp#> .
 @prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 
-_:item a gp:Item, foaf:Document ;
+_:item a gp:Document, foaf:Document ;
   foaf:primaryTopic _:thing .
 _:thing a a owl:Thing ;
   rdfs:label "I'm a Thing" ;
@@ -120,7 +120,7 @@ _:thing a a owl:Thing ;
 
 while processing a sitemap with the following triples
 ```
-gp:Item gp:skolemTemplate "{primaryTopic.label}" . # fake property path, using local names only` 
+gp:Document gp:skolemTemplate "{primaryTopic.label}" . # fake property path, using local names only` 
 owl:Thing gp:skolemTemplate "{label}" .
 ```
 yields following result which is ready to be stored in the triplestore:
@@ -128,7 +128,7 @@ yields following result which is ready to be stored in the triplestore:
 @prefix gp:     <http://graphity.org/gp#> .
 @prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 
-<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> a gp:Item, foaf:Document ;
+<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> a gp:Document, foaf:Document ;
   foaf:primaryTopic <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> .
 <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> a owl:Thing ;
   foaf:isPrimaryTopicOf <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> .
