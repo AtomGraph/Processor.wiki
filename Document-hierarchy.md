@@ -13,30 +13,30 @@ In the dataset, a structure of this wiki could be described like this:
   @prefix sioc:	<http://rdfs.org/sioc/ns#> .
 
   # webapp root resource
-  <> a foaf:Document, gp:Container, sioc:Container, sioc:Space .
+  <> a gp:Container .
 
   # 1st level container
-  <graphity-client> a foaf:Document, gp:Container, sioc:Container ;
+  <graphity-client> a gp:Container ;
     sioc:has_parent <> .
 
   # 1st level container
-  <graphity-core> a foaf:Document, gp:Container, sioc:Container ;
+  <graphity-core> a gp:Container ;
     sioc:has_parent <> .
 
   # 1st level container
-  <graphity-processor> a foaf:Document, gp:Container, sioc:Container ;
+  <graphity-processor> a gp:Container ;
     sioc:has_parent <> .
 
   # 2nd level container
-  <graphity-processor/wiki> a foaf:Document, gp:Container, sioc:Container ;
+  <graphity-processor/wiki> a gp:Container ;
     sioc:has_parent <graphity-processor> .
 
   # 2nd level item
-  <graphity-processor/wiki/Data-hierarchy> a foaf:Document, gp:Item, sioc:Item ;
+  <graphity-processor/wiki/Data-hierarchy> a gp:Document ;
     sioc:has_container <graphity-processor/wiki> .
 
   # 1st level item
-  <graphity-processor/pulse> a foaf:Document, gp:Item, sioc:Item ;
+  <graphity-processor/pulse> a gp:Document ;
     sioc:has_container <graphity-processor> .
 ```
 And so on, deeper down into the container hierarchy where items are leaves - a parent/child relationship just like with folders and files in a file system.
@@ -77,7 +77,7 @@ Here the example above is depicted as a resource tree, with resource URIs relati
 |   |   +-- <Data-hierarchy>
 |   +-- <pulse>
 ```
-All HTTP-accessible resources (which excludes hash URIs such as `<graphity-processor#this>`) are `foaf:Document`s.
+All HTTP-accessible resources (which excludes hash URIs such as `<graphity-processor#this>`) are `gp:Document`s.
 By convention, the slashes in the URI structure mark a SIOC parent/children relation in RDF.
 
 Sitemap
