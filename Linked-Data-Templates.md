@@ -1,15 +1,17 @@
-AtomGraph sitemap ontology contains Linked Data Templates expressed in RDF/OWL. Resource template defines a class of resources that:
+AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RDF/OWL. Linked Data Template defines a class of document resources that:
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from the same SPARQL query
 
-An example of a resource template:
+One template can override and specialize another by extending (sub-classing) it and redefining its properties. Templates `gp:Document` and `gp:Container` are [built-in templates](GP-vocabulary#built-in-linked-data-templates), all other templates extend them.
+
+An example of a Linked Data Template:
 
     <#LabelResourcesContainer> a owl:Class, gp:Template ;
-        rdfs:subClassOf foaf:Document, gp:Container, sioc:Container ;
+        rdfs:subClassOf gp:Container ;
         gp:uriTemplate "/resources/labelled" ;
         gp:query <#DescribeLabelResources> ;
         gp:defaultLimit 20 ;
-        gp:defaultOrderBy "label"^^xsd:string ;
+        gp:defaultOrderBy "label" ;
         rdfs:label "Labelled resource container" ;
         rdfs:isDefinedBy <#> .
 
@@ -54,7 +56,7 @@ During [request processing](How-AtomGraph-Processor-works) in Processor, if a re
         } .
     }
 
-**For a more detailed explanation, see our paper [Linked Data Templates: Ontology-driven approach to read-write Linked Data](https://github.com/AtomGraph/Linked-Data-Templates/tree/master/XML%20London%202016%20paper)**
+**For a more detailed explanation, see our paper [Linked Data Templates: Ontology-driven approach to read-write Linked Data](../../Linked-Data-Templates/tree/master/XML%20London%202016%20paper)**
 
 URI templates
 -------------
