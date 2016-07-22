@@ -25,7 +25,7 @@ Some are used in [Configuration](Configuration), some in AtomGraph Client XSLT?
 Class annotation
 ----------------
 
-These properties can be used on [Linked Data Templates](Linked-Data-Templates#resource-templates) classes:
+These properties can be used on [Linked Data Templates](Linked-Data-Templates#resource-templates):
 <dl>
   <dt>gp:query</dt>
   <dd>SPIN query to retrieve resource description (<code>DESCRIBE</code> or <code>CONSTRUCT</code>)</dd>
