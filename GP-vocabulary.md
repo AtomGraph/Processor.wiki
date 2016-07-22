@@ -1,4 +1,4 @@
-This document summarizes the Graphity Processor vocabulary in a human-readable form. For the RDF version, see [gp.ttl](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) (the GP namespace is not dereferancable yet).
+This document summarizes the AtomGraph Processor vocabulary in a human-readable form. For the RDF version, see [gp.ttl](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) (the GP namespace is not dereferancable yet).
 
 The `gp:` namespace IRI is `http://graphity.org/gp#`.
 
@@ -8,7 +8,7 @@ Properties
 System
 ------
 
-Some are used in [Configuration](Configuration), some in Graphity Client XSLT?
+Some are used in [Configuration](Configuration), some in AtomGraph Client XSLT?
 
 <dl>
   <dt>gp:ontology</dt>
@@ -25,7 +25,7 @@ Some are used in [Configuration](Configuration), some in Graphity Client XSLT?
 Class annotation
 ----------------
 
-These properties can be used on [resource template](Templates#resource-templates) classes:
+These properties can be used on [Linked Data Templates](Linked-Data-Templates#resource-templates) classes:
 <dl>
   <dt>gp:query</dt>
   <dd>SPIN query to retrieve resource description (<code>DESCRIBE</code> or <code>CONSTRUCT</code>)</dd>
@@ -65,7 +65,7 @@ Additionally, these properties from the <a href="http://spinrdf.org/spin.html">S
 HATEOAS
 -------
 
-These properties are added by Graphity to resource descriptions to enable [HATEOAS](http://en.wikipedia.org/wiki/HATEOAS) state transitions over HTTP:
+These properties are added by AtomGraph to resource descriptions to enable [HATEOAS](http://en.wikipedia.org/wiki/HATEOAS) state transitions over HTTP:
 <dl>
   <dt>gp:forClass</dt>
   <dd>Links to constructor resource for the specified class</dd>
@@ -90,7 +90,7 @@ Classes
 
 <dl>
   <dt>gp:Application</dt>
-  <dd>Graphity Processor application</dd>
+  <dd>AtomGraph Processor application</dd>
   <dt>gp:Ontology</dt>
   <dd>A class of sitemap ontologies</dd>
   <dt>gp:Template</dt>
@@ -108,7 +108,7 @@ Resource templates
   <dt>gp:Container</dt>
   <dd>Resource container</dd>
   <dd>Subclass of <code>sioc:Container</code></dd>
-  <dt>gp:Item</dt>
-  <dd>Item resource</dd>
-  <dd>Subclass of <code>sioc:Item</code></dd>
+  <dt>gp:Document</dt>
+  <dd>Document resource</dd>
+  <dd>Subclass of <code>foaf:Document</code></dd>
 </dl>
