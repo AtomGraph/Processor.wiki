@@ -101,7 +101,7 @@ Classes
   <dd>A class of RDF resources that are container/item constructors</dd>
 </dl>
 
-Resource templates
+Built-in Linked Data Templates
 ==================
 
 <dl>
