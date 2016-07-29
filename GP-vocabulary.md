@@ -32,7 +32,7 @@ These properties can be used on [Linked Data Templates](Linked-Data-Templates#re
   <dd>SPIN query to retrieve resource description (<code>DESCRIBE</code> or <code>CONSTRUCT</code>)</dd>
   <dt>gp:update</dt>
   <dd>SPIN update to remove resource description</dd>
-  <dt>gp:uriTemplate</dt>
+  <dt>gp:path</dt>
   <dd>URI template for resource matching</dd>
   <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
   <dt>gp:skolemTemplate</dt>
