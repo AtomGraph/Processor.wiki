@@ -1,6 +1,7 @@
 This document summarizes the AtomGraph Processor vocabulary in a human-readable form. For the RDF version, see [gp.ttl](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) (the GP namespace is not dereferancable yet).
 
-The `gp:` namespace IRI is `http://graphity.org/gp#`.
+The temporary `gp:` namespace URI is `http://graphity.org/gp#`.
+The final LDT namespace URI will be [`https://www.w3.org/ns/ldt#`](https://www.w3.org/ns/ldt#).
 
 Properties
 ==========
