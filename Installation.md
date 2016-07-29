@@ -1,7 +1,7 @@
 Running standalone Processor
 ----------------------------
 
-To run Graphity Processor:
+To run AtomGraph Processor:
 * [build from source](#building-from-source) as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
 * run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
 * open the webapp in a browser (on an address such as [http://localhost:8080/graphity-processor](http://localhost:8080/graphity-processor); it depends on host, Tomcat port and application context path)
@@ -9,7 +9,7 @@ To run Graphity Processor:
 Using Processor in your application
 ------------------------
 
-To add Graphity Processor dependency:
+To add AtomGraph Processor dependency:
 * for a stable version
   * find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/processor/)
 * for a `SNAPSHOT` version
@@ -29,9 +29,9 @@ To add Graphity Processor dependency:
 Building from source
 --------------------
 
-  * [install Graphity Core](../../graphity-core/wiki/Installation) dependency
+  * [install AtomGraph Core](../../graphity-core/wiki/Installation) dependency
   * checkout the source code
   * build it as `jar` using Maven (`dependency` Maven profile: `mvn -Pdependency package`)
   * build it as `war` using Maven (`standalone` Maven profile: `mvn -Pstandalone package`)
 
-See also [Graphity Client installation](../../graphity-client/wiki/Installation).
+See also [AtomGraph Client installation](../../graphity-client/wiki/Installation).
