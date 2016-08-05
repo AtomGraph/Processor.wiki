@@ -25,4 +25,4 @@ What AtomGraph Processor provides for developers:
 * high- and low-level access to remote Linked Data resources and SPARQL endpoints
 * HTTP authentication support
 
-See also [AtomGraph Client features](../../graphity-client/wiki/Features).
+See also [AtomGraph Web-Client features](../../Web-Client/wiki/Features).
