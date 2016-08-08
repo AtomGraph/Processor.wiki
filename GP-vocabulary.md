@@ -107,9 +107,9 @@ Built-in Linked Data Templates
   <dt>gp:Container</dt>
   <dd>Resource container</dd>
   <dd>Subclass of <code>gp:Document</code> and <code>sioc:Container</code></dd>
-  <dd>URI template matches request URIs with a trailing slash: `{path: .*}/`</dd>
+  <dd>URI template matches request URIs with a trailing slash: <code>{path: .*}/</code></dd>
   <dt>gp:Document</dt>
   <dd>Document resource</dd>
   <dd>Subclass of <code>foaf:Document</code></dd>
-  <dd>URI template matches all request URIs: `{path: .*}`</dd>
+  <dd>URI template matches all request URIs: <code>{path: .*}</code></dd>
 </dl>
