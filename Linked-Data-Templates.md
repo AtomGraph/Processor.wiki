@@ -86,4 +86,4 @@ If you define a template with query `DESCRIBE ?this`, what will be executed is `
 User interface templates
 ------------------------
 
-For XSLT stylesheet support, see [AtomGraph Client](../../graphity-client/wiki/How-AtomGraph-Client-works).
+For XSLT stylesheet support, see [AtomGraph Web-Client](../../Web-Client/wiki/How-Web-Client-works).
