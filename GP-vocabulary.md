@@ -72,8 +72,8 @@ These properties are added by AtomGraph to resource descriptions to enable [HATE
   <dd>Links to constructor resource for the specified class</dd>
   <dt>gp:pageOf</dt>
   <dd>Links page resource to its container resource</dd>
-  <dt>gp:constructorOf</dt>
-  <dd>Links constructor resource to its container</dd>
+  <dt>gp:constructor</dt>
+  <dd>Links constructor resource to its template</dd>
   <dt>gp:limit</dt>
   <dd><code>LIMIT</code> modifier value for the first <code>SELECT</code> sub-query</dd>
   <dt>gp:offset</dt>
