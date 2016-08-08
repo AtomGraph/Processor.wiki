@@ -1,1 +1,1 @@
-Welcome to the graphity-processor wiki!
+Welcome to the AtomGraph Processor wiki!
