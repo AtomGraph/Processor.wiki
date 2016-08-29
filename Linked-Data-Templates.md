@@ -8,7 +8,7 @@ An example of a Linked Data Template:
 
     <#LabelResourcesContainer> a owl:Class, gp:Template ;
         rdfs:subClassOf gp:Container ;
-        gp:uriTemplate "/resources/labelled" ;
+        gp:path "/resources/labelled" ;
         gp:query <#DescribeLabelResources> ;
         gp:defaultLimit 20 ;
         gp:defaultOrderBy "label" ;
