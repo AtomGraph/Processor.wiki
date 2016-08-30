@@ -2,11 +2,11 @@ AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RD
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from the same SPARQL query
 
-One template can override and specialize another by extending (sub-classing) it and redefining its properties. Templates `gp:Document` and `gp:Container` are [built-in templates](GP-vocabulary#built-in-linked-data-templates), all other templates extend them.
+Templates `gp:Document` and `gp:Container` are [built-in templates](GP-vocabulary#built-in-linked-data-templates), all other templates extend them by subclassing using `rdfs:subClassOf` property. Extending templates inherit GP annotation properties from superclasses, unless they override inheritance by defining own property.
 
-An example of a Linked Data Template:
+An example of a Linked Data Template that extends built-in container template and overrides its properties:
 
-    <#LabelResourcesContainer> a owl:Class, gp:Template ;
+    <#LabelResourcesContainer> a rdfs:Class, owl:Class, gp:Template ;
         rdfs:subClassOf gp:Container ;
         gp:path "/resources/labelled" ;
         gp:query <#DescribeLabelResources> ;
@@ -15,7 +15,7 @@ An example of a Linked Data Template:
         rdfs:label "Labelled resource container" ;
         rdfs:isDefinedBy <#> .
 
-In this example, resource's URI template is `/resources/labelled`, defined using `gp:uriTemplate` property. The template is mapped to the following SPARQL query in SPIN syntax using `gp:query` property:
+In this example, resource's URI template is `/resources/labelled`, defined using `gp:path` property. The template is mapped to the following SPARQL query in SPIN syntax using `gp:query` property:
 
     <#DescribeLabelResources>    a       sp:Describe, sp:Query ;
           sp:text """
