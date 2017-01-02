@@ -104,7 +104,7 @@ Built-in Linked Data Templates
   <dd>Resource container</dd>
   <dd>Subclass of <code>core:Document</code> and <code>sioc:Container</code></dd>
   <dd>URI template matches request URIs with a trailing slash: <code>{path: .*}/</code></dd>
-  <dt>dh</dt>
+  <dt>dh:Item</dt>
   <dd>Document resource</dd>
   <dd>Subclass of <code>core:Document</code> and <code>sioc:Item</code></dd>
   <dd>URI template matches all request URIs: <code>{path: .*}</code></dd>
