@@ -2,14 +2,14 @@ This document summarizes the AtomGraph Processor vocabularies in a human-readabl
 
 The `ldt:` namespace URI is [`https://www.w3.org/ns/ldt#`](https://www.w3.org/ns/ldt#).
 
-Application
-==========
+Applications
+============
 
 Classes
 -------
 
 <dl>
-  <dt>ldt:Applications</dt>
+  <dt>ldt:Application</dt>
   <dd>AtomGraph Processor application</dd>
   <dt>ldt:Ontology</dt>
   <dd>A class of sitemap ontologies</dd>
