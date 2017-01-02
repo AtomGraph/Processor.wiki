@@ -1,30 +1,44 @@
-This document summarizes the AtomGraph Processor vocabulary in a human-readable form. For the RDF version, see [gp.ttl](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) (the GP namespace is not dereferancable yet).
+This document summarizes the AtomGraph Processor vocabularies in a human-readable form. For RDF versions, see [vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/) folder.
 
-The temporary `ldt:` namespace URI is `http://graphity.org/gp#`.
-The final LDT namespace URI will be [`https://www.w3.org/ns/ldt#`](https://www.w3.org/ns/ldt#).
-
-Properties
-==========
+The `ldt:` namespace URI is [`https://www.w3.org/ns/ldt#`](https://www.w3.org/ns/ldt#).
 
 Application
------------
+==========
 
-Some are used in [Configuration](Configuration), some in AtomGraph Client XSLT?
+Classes
+-------
+
+<dl>
+  <dt>ldt:Application</dt>
+  <dd>AtomGraph Processor application</dd>
+  <dt>ldt:Ontology</dt>
+  <dd>A class of sitemap ontologies</dd>
+</dl>
+
+Properties
+----------
 
 <dl>
   <dt>ldt:ontology</dt>
   <dd>Application ontology</dd>
   <dd>OWL ontology with resource classes (templates)</dd>
   <dt>ldt:baseUri</dt>
-  <dd>Base URI of the application</dd>
-  <dt>ldt:absolutePath</dt>
-  <dd>Absolute path of the request URI</dd>
-  <dt>ldt:requestUri</dt>
-  <dd>Request URI</dd>
 </dl>
 
 Templates
-----------------
+=========
+
+Classes
+-------
+
+<dl>
+  <dt>ldt:Template</dt>
+  <dd>A class of RDF resources that share the same URI template and SPARQL query template</dd>
+</dl>
+
+
+Properties
+----------
 
 These properties can be used on [Linked Data Templates](Linked-Data-Templates#resource-templates):
 <dl>
@@ -81,14 +95,6 @@ These properties are added by AtomGraph to resource descriptions to enable [HATE
 Classes
 =======
 
-<dl>
-  <dt>ldt:Application</dt>
-  <dd>AtomGraph Processor application</dd>
-  <dt>ldt:Ontology</dt>
-  <dd>A class of sitemap ontologies</dd>
-  <dt>ldt:Template</dt>
-  <dd>A class of RDF resources that share the same URI template and SPARQL query template</dd>
-</dl>
 
 Built-in Linked Data Templates
 ==================
