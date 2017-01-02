@@ -2,22 +2,33 @@ AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RD
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from the same SPARQL query
 
-Templates `gp:Document` and `gp:Container` are [built-in templates](GP-vocabulary#built-in-linked-data-templates), all other templates extend them by subclassing using `rdfs:subClassOf` property. Extending templates inherit GP annotation properties from superclasses, unless they override inheritance by defining own property.
+Templates `dh:Container` and `dh:Item` are [built-in templates](GP-vocabulary#built-in-linked-data-templates), all other templates extend them by subclassing using `rdfs:subClassOf` property. Extending templates inherit GP annotation properties from superclasses, unless they override inheritance by defining own property.
 
 An example of a Linked Data Template that extends built-in container template and overrides its properties:
 
-    <#LabelResourcesContainer> a rdfs:Class, owl:Class, gp:Template ;
-        rdfs:subClassOf gp:Container ;
-        gp:path "/resources/labelled" ;
-        gp:query <#DescribeLabelResources> ;
-        gp:defaultLimit 20 ;
-        gp:defaultOrderBy "label" ;
+    <#LabelResourcesContainer> a ldt:Template ;
+        rdfs:subClassOf dh:Container ;
+        ldt:path "/resources/labelled" ;
+        ldt:query <#DescribeLabelResources> ;
+        ldt:param [ a ldt:Argument ;
+            rdfs:label "Limit" ;
+            spl:predicate dh:limit ;
+            spl:valueType xsd:long ;
+            spl:defaultValue 20 ;
+            spl:optional true
+        ], [ a ldt:Argument ;
+            rdfs:label "Order by" ;
+            spl:predicate dh:orderBy ;
+            spl:valueType xsd:string ;
+            spl:optional true ;
+            spl:defaultValue "title"
+        ] ;
         rdfs:label "Labelled resource container" ;
         rdfs:isDefinedBy <#> .
 
-In this example, resource's URI template is `/resources/labelled`, defined using `gp:path` property. The template is mapped to the following SPARQL query in SPIN syntax using `gp:query` property:
+In this example, resource's URI template is `/resources/labelled`, defined using `ldt:path` property. The template is mapped to the following SPARQL query in SPIN syntax using `ldt:query` property:
 
-    <#DescribeLabelResources>    a       sp:Describe, sp:Query ;
+    <#DescribeLabelResources>    a       sp:Describe ;
           sp:text """
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
@@ -36,7 +47,7 @@ In this example, resource's URI template is `/resources/labelled`, defined using
     }"""^^xsd:string .
 
 
-During [request processing](How-AtomGraph-Processor-works) in Processor, if a resource with relative URI `/resources/labelled` (relativized against webapp's base URI) is requested, the SPIN query will be built with `gp:defaultLimit` and `gp:defaultOrderBy` modifier values and executed:
+During [request processing](How-AtomGraph-Processor-works) in Processor, if a resource with relative URI `/resources/labelled` (relativized against webapp's base URI) is requested, the SPIN query will be built with `ldt:defaultLimit` and `ldt:defaultOrderBy` modifier values and executed:
 
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
@@ -51,8 +62,8 @@ During [request processing](How-AtomGraph-Processor-works) in Processor, if a re
                 ?resource rdfs:label|dct:title ?label .
                 FILTER isURI(?resource) .
             }
-	    LIMIT 20
-	    ORDER BY ?label
+            LIMIT 20
+            ORDER BY ?label
         } .
     }
 
@@ -66,7 +77,7 @@ AtomGraph Processor is currently using JAX-RS `@Path` [URI template syntax](http
 Query templates
 --------------
 
-AtomGraph Processor is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN queries](http://spinrdf.org/sp.html#sp-Queries) using the `gp:query` property. It expects a query resource, i.e. an instance of `sp:Describe` or `sp:Construct`. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
+AtomGraph Processor is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN queries](http://spinrdf.org/sp.html#sp-Queries) using the `ldt:query` property. It expects a query resource, i.e. an instance of `sp:Describe` or `sp:Construct`. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
 
 Read more about [SPIN - SPARQL Inferencing Notation](http://spinrdf.org).
 
@@ -77,8 +88,6 @@ Like in SPIN API, `?this` variable has a special meaning in AtomGraph. When proc
 <dl>
   <dt>?this</dt>
   <dd>the URI of the request (<em>excluding query string</em>)</dd>
-  <dt>?baseUri</dt>
-  <dd>the base URI of the application</dd>
 </dl>
 
 If you define a template with query `DESCRIBE ?this`, what will be executed is `DESCRIBE <http://localhost:8080/>` if request to [http://localhost:8080](http://localhost:8080) matches this template.
