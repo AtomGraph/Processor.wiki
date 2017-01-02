@@ -55,7 +55,7 @@ These properties can be used on [Linked Data Templates](Linked-Data-Templates#re
   <dt>ldt:param</dt>
   <dd>Query string parameters as <code>ldt:Argument</code>s</dd>
   <dt>ldt:lang</dt>
-  <dd><code>rdf:List</code> of BCP47 [language tags](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)</dd>
+  <dd><code>rdf:List</code> of BCP47 <a href="https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal">language tags</a></dd>
   <dt>ldt:cacheControl</dt>
   <dd>Value of the HTTP <code>Cache-Control</code> response header</dd>
   <dt>ldt:loadClass</dt>
