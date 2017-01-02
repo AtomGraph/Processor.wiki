@@ -2,7 +2,7 @@ AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RD
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from the same SPARQL query
 
-Templates `dh:Container` and `dh:Item` are [built-in templates](GP-vocabulary#built-in-linked-data-templates), all other templates extend them by subclassing using `rdfs:subClassOf` property. Extending templates inherit GP annotation properties from superclasses, unless they override inheritance by defining own property.
+Templates `dh:Container` and `dh:Item` are [built-in templates](LDT-vocabulary#built-in-linked-data-templates), all other templates extend them by subclassing using `rdfs:subClassOf` property. Extending templates inherit LDT annotation properties from superclasses, unless they override inheritance by defining own property.
 
 An example of a Linked Data Template that extends built-in container template and overrides its properties:
 
@@ -72,7 +72,7 @@ During [request processing](How-AtomGraph-Processor-works) in Processor, if a re
 URI templates
 -------------
 
-AtomGraph Processor is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which GP is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
+AtomGraph Processor is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which LDT is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
 
 Query templates
 --------------
@@ -84,7 +84,7 @@ Read more about [SPIN - SPARQL Inferencing Notation](http://spinrdf.org).
 Query bindings
 --------------
 
-Like in SPIN API, `?this` variable has a special meaning in AtomGraph. When processsing SPARQL query, GP always sets values to the following variables:
+Like in SPIN API, `?this` variable has a special meaning in AtomGraph. When processsing SPARQL query, LDT always sets values to the following variables:
 <dl>
   <dt>?this</dt>
   <dd>the URI of the request (<em>excluding query string</em>)</dd>
