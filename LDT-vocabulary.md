@@ -9,7 +9,7 @@ Classes
 -------
 
 <dl>
-  <dt>ldt:Application</dt>
+  <dt>ldt:Applications</dt>
   <dd>AtomGraph Processor application</dd>
   <dt>ldt:Ontology</dt>
   <dd>A class of sitemap ontologies</dd>
