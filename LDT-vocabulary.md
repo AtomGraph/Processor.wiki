@@ -1,4 +1,4 @@
-This document summarizes the AtomGraph Processor vocabularies in a human-readable form. For RDF versions, see [vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/) folder.
+This document summarizes the AtomGraph Processor vocabularies in a human-readable form. For RDF versions, see the [resources](../tree/master/src/main/resources/com/atomgraph/processor) folder.
 
 The `ldt:` namespace URI is [`https://www.w3.org/ns/ldt#`](https://www.w3.org/ns/ldt#).
 
@@ -55,7 +55,7 @@ These properties can be used on [Linked Data Templates](Linked-Data-Templates#re
   <dt>ldt:param</dt>
   <dd>Query string parameters as <code>ldt:Argument</code>s</dd>
   <dt>ldt:lang</dt>
-  <dd>Content language as <code>rdf:langString</code></dd>
+  <dd><code>rdf:List</code> of BCP47 [language tags](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)</dd>
   <dt>ldt:cacheControl</dt>
   <dd>Value of the HTTP <code>Cache-Control</code> response header</dd>
   <dt>ldt:loadClass</dt>
