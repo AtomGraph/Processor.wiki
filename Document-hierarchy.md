@@ -1,4 +1,4 @@
-AtomGraph Processor does not require a specific RDF dataset layout. It includes however a useful one that extends the core [LDT Document hierarchy vocabulary](../blob/master/src/main/resources/org/atomgraph/processor/dh.ttl) and uses container/item membership properties from [SIOC](http://rdfs.org/sioc/spec/) to describe a resource hierarchy, which is very common in web applications and filesystems.
+AtomGraph Processor does not require a specific RDF dataset layout. It includes however a useful one that extends the core [LDT Document hierarchy vocabulary](../blob/master/src/main/resources/com/atomgraph/processor/dh.ttl) and uses container/item membership properties from [SIOC](http://rdfs.org/sioc/spec/) to describe a resource hierarchy, which is very common in web applications and filesystems.
 
 Dataset
 -------
