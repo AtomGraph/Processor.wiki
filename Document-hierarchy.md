@@ -1,4 +1,4 @@
-AtomGraph Processor does not require a specific RDF dataset layout. It includes however a useful one that extends the core [AtomGraph Processor vocabulary](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) and uses container/item membership properties from [SIOC](http://rdfs.org/sioc/spec/) to describe a resource hierarchy, which is very common in web applications and filesystems.
+AtomGraph Processor does not require a specific RDF dataset layout. It includes however a useful one that extends the core [AtomGraph Processor vocabulary](../blob/master/src/main/resources/org/atomgraph/processor/vocabulary/gp.ttl) and uses container/item membership properties from [SIOC](http://rdfs.org/sioc/spec/) to describe a resource hierarchy, which is very common in web applications and filesystems.
 
 Dataset
 -------
@@ -8,36 +8,28 @@ In the dataset, a structure of this wiki could be described like this:
 ```
   @base         <https://github.com/AtomGraph/> .
 
-  @prefix gp:	<http://graphity.org/gp#> .
+  @prefix dh:	<http://www.w3.org/ns/ldt/document-hierarchy/domain#> .
   @prefix foaf: <http://xmlns.com/foaf/0.1/> .
   @prefix sioc:	<http://rdfs.org/sioc/ns#> .
 
   # webapp root resource
-  <> a gp:Container .
+  <> a dh:Container .
 
   # 1st level container
-  <graphity-client> a gp:Container ;
-    sioc:has_parent <> .
-
-  # 1st level container
-  <graphity-core> a gp:Container ;
-    sioc:has_parent <> .
-
-  # 1st level container
-  <graphity-processor> a gp:Container ;
+  <Processor> a dh:Container ;
     sioc:has_parent <> .
 
   # 2nd level container
-  <graphity-processor/wiki> a gp:Container ;
-    sioc:has_parent <graphity-processor> .
+  <Processor/wiki> a dh:Container ;
+    sioc:has_parent <Processor> .
 
   # 2nd level item
-  <graphity-processor/wiki/Data-hierarchy> a gp:Document ;
-    sioc:has_container <graphity-processor/wiki> .
+  <Processor/wiki/Data-hierarchy> a dh:Item ;
+    sioc:has_container <Processor/wiki> .
 
   # 1st level item
-  <graphity-processor/pulse> a gp:Document ;
-    sioc:has_container <graphity-processor> .
+  <Processor/pulse> a dh:Item ;
+    sioc:has_container <Processor> .
 ```
 And so on, deeper down into the container hierarchy where items are leaves - a parent/child relationship just like with folders and files in a file system.
 
@@ -70,12 +62,10 @@ Here the example above is depicted as a resource tree, with resource URIs relati
 
 ```
 <>
-+-- <graphity-client>
-+-- <graphity-core>
-+-- <graphity-processor>
++-- <Processor>
 |   +-- <wiki>
 |   |   +-- <Data-hierarchy>
 |   +-- <pulse>
 ```
-All HTTP-accessible resources (which excludes hash URIs such as `<graphity-processor#this>`) are `gp:Document`s.
+All HTTP-accessible resources (which excludes hash URIs such as `<Processor#project>`) are `c:Document`s.
 By convention, the slashes in the URI structure mark a SIOC parent/children relation in RDF.
