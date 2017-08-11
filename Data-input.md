@@ -1,7 +1,7 @@
 RDF input
 ---------
 
-`POST` HTTP request to a `gp:Container` is used to create a new child resource, while `PUT` is used to replace existing representation. The update is done using SPARQL Update template attached to resource template using `gp:update` property. However, [Graph Store Protocol]() is often more convenient .
+`POST` HTTP request to a `dh:Container` is used to create a new child resource, while `PUT` is used to replace existing representation. The update is done using SPARQL Update template attached to resource template using `dh:update` property. However, [Graph Store Protocol]() is often more convenient .
 
 Here's the map of AtomGraph Processor API:
 
@@ -20,23 +20,23 @@ Here's the map of AtomGraph Processor API:
   <tbody>
     <tr>
       <td rowspan="2"><samp>POST</samp></td>
-      <td><code>gp:Container</code></td>
-      <td rowspan="2"><code>gp:Container</code></td>
+      <td><code>dh:Container</code></td>
+      <td rowspan="2"><code>dh:Container</code></td>
       <td>every <code>foaf:Document</code> gets <code>sioc:has_container &lt;target&gt;</code>
       <td rowspan="2"><code>INSERT DATA</code></td>
       <td rowspan="2">default</td>
       <td rowspan="2"><samp>303 See Other</samp> if success<br/><samp>400 Bad Request</samp> if constraint validation</td>
     </tr>
     <tr>
-      <td><code>gp:Document</code></td>
-      <td>every <code>gp:Container</code> gets <code>sioc:has_parent &lt;target&gt;</code>
+      <td><code>dh:Document</code></td>
+      <td>every <code>dh:Container</code> gets <code>sioc:has_parent &lt;target&gt;</code>
     </tr>
     <tr>
       <td rowspan="2"><samp>PUT</samp></td>
-      <td rowspan="2"><code>gp:Document</code></td>
-      <td><code>gp:Document</code></td>
+      <td rowspan="2"><code>dh:Document</code></td>
+      <td><code>dh:Document</code></td>
       <td></td>
-      <td><code>DELETE</code> using <code>gp:update</code><br/>
+      <td><code>DELETE</code> using <code>dh:update</code><br/>
         <code>INSERT DATA</code>
       </td>
       <td rowspan="2">default</td>
@@ -51,14 +51,14 @@ Here's the map of AtomGraph Processor API:
     <tr>
       <td rowspan="2"><samp>DELETE</samp></td>
       <td rowspan="2"></td>
-      <td><code>gp:Container</code></td>
+      <td><code>dh:Container</code></td>
       <td rowspan="2"></td>
-      <td rowspan="2"><code>DELETE</code> using <code>gp:update</code></td>
+      <td rowspan="2"><code>DELETE</code> using <code>dh:update</code></td>
       <td rowspan="2">default</td>
       <td rowspan="2"><samp>204 No Content</samp></td>
     </tr>
     <tr>
-      <td><code>gp:Document</code></td>
+      <td><code>dh:Document</code></td>
     </tr>
   </tbody>
 </table>
@@ -77,41 +77,41 @@ Consider the following resource class with a constraint (other properties omitte
 ```
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:	<http://www.w3.org/2002/07/owl#> .
-@prefix gp:     <http://graphity.org/gp#> .
+@prefix dh:     <http://graphity.org/gp#> .
 @prefix sp:     <http://spinrdf.org/sp#> .
 @prefix spin:	<http://spinrdf.org/spin#> .
 @prefix dqc:	<http://semwebquality.org/ontologies/dq-constraints#> .
 
-gp:Document a rdfs:Class, owl:Class, gp:Template ;
+dh:Document a rdfs:Class, owl:Class, dh:Template ;
     spin:constraint [ a dqc:MissingProperties ;
-	    sp:arg1 gp:Document ;
-	    sp:arg2 gp:slug
+	    sp:arg1 dh:Document ;
+	    sp:arg2 dh:slug
 	] .
 ```
 and the following `POST` request body:
 
 ```
-@prefix gp:     <http://graphity.org/gp#> .
+@prefix dh:	<http://www.w3.org/ns/ldt/document-hierarchy/domain#> .
 
-_:item a gp:Document .
+_:item a dh:Document .
 ```
-The request will be rejected, as the `_:item` resource has `gp:Document` type but does not have the `gp:slug` property required by the SPIN constraint.
+The request will be rejected, as the `_:item` resource has `dh:Document` type but does not have the `dh:slug` property required by the SPIN constraint.
 
 Blank node skolemization
 ------------------------
 
-Blank nodes in `POST` request payload are skolemized, i.e. renamed into URI resources. A special URI template value is defined on a resource template using `gp:skolemTemplate`. Variable names in the template map to property local names in the blank node resource description, and property values are bound to the variables during URI building. They may have to be percent-escaped (using `%`) if they contain [reserved characters](https://en.wikipedia.org/wiki/Percent-encoding#Percent-encoding_reserved_characters).
+Blank nodes in `POST` request payload are skolemized, i.e. renamed into URI resources. A special URI template value is defined on a resource template using `dh:skolemTemplate`. Variable names in the template map to property local names in the blank node resource description, and property values are bound to the variables during URI building. They may have to be percent-escaped (using `%`) if they contain [reserved characters](https://en.wikipedia.org/wiki/Percent-encoding#Percent-encoding_reserved_characters).
 
 Resources that are do not have `foaf:Document` type (e.g. denoting `foaf:Person` or `skos:Concept` that is the topic of the document) are skolemized using the document URI template, and `#this` fragment identifier is added.
 After a relative URI is built from the template, it is resolved against the request URI and becomes absolute.
 Only resources with types `rdfs:definedBy` the sitemap ontology are skolemized, unmatched bnodes are left untouched. 
 
-For example, using `http://localhost:8080/graphity-client/items/` as `POST` request URI, skolemizing the following request body
+For example, using `http://localhost:8080/Web-Client/items/` as `POST` request URI, skolemizing the following request body
 ```
-@prefix gp:     <http://graphity.org/gp#> .
+@prefix dh:	<http://www.w3.org/ns/ldt/document-hierarchy/domain#> .
 @prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 
-_:item a gp:Document, foaf:Document ;
+_:item a dh:Document ;
   foaf:primaryTopic _:thing .
 _:thing a a owl:Thing ;
   rdfs:label "I'm a Thing" ;
@@ -120,15 +120,15 @@ _:thing a a owl:Thing ;
 
 while processing a sitemap with the following triples
 ```
-gp:Document gp:skolemTemplate "{primaryTopic.label}" . # fake property path, using local names only` 
-owl:Thing gp:skolemTemplate "{label}" .
+dh:Document dh:skolemTemplate "{primaryTopic.label}" . # fake property path, using local names only` 
+owl:Thing dh:skolemTemplate "{label}" .
 ```
 yields following result which is ready to be stored in the triplestore:
 ```
-@prefix gp:     <http://graphity.org/gp#> .
+@prefix dh:	<http://www.w3.org/ns/ldt/document-hierarchy/domain#> .
 @prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 
-<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> a gp:Document, foaf:Document ;
+<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> a dh:Document ;
   foaf:primaryTopic <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> .
 <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> a owl:Thing ;
   foaf:isPrimaryTopicOf <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> .
