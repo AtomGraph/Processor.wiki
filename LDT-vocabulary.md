@@ -1,3 +1,5 @@
+**For a standard definition, see [Linked Data Template vocabulary](https://atomgraph.github.io/Linked-Data-Templates/#vocabulary) specification.**
+
 This document summarizes the AtomGraph Processor vocabularies in a human-readable form. For RDF versions, see the [resources](../tree/master/src/main/resources/com/atomgraph/processor) folder.
 
 The `ldt:` namespace URI is [`https://www.w3.org/ns/ldt#`](https://www.w3.org/ns/ldt#).
