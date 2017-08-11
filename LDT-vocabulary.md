@@ -23,6 +23,7 @@ Properties
   <dd>Application ontology</dd>
   <dd>OWL ontology with resource classes (templates)</dd>
   <dt>ldt:baseUri</dt>
+  <dd>Application base URI</dd>
 </dl>
 
 Templates
