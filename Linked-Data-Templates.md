@@ -1,3 +1,5 @@
+**See the [Linked Data Templates](https://atomgraph.github.io/Linked-Data-Templates/) for a detailed specification of how templates are defined and executed**
+
 AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RDF/OWL. Linked Data Template defines a class of document resources that:
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from the same SPARQL query
@@ -66,8 +68,6 @@ During [request processing](How-AtomGraph-Processor-works) in Processor, if a re
             ORDER BY ?label
         } .
     }
-
-**For a more detailed explanation, see our paper [Linked Data Templates: Ontology-driven approach to read-write Linked Data](../../Linked-Data-Templates/tree/master/XML%20London%202016%20paper)**
 
 URI templates
 -------------
