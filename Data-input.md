@@ -77,7 +77,7 @@ Consider the following resource class with a constraint (other properties omitte
 ```
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:	<http://www.w3.org/2002/07/owl#> .
-@prefix dh:     <http://graphity.org/gp#> .
+@prefix dh:	<http://www.w3.org/ns/ldt/document-hierarchy/domain#> .
 @prefix sp:     <http://spinrdf.org/sp#> .
 @prefix spin:	<http://spinrdf.org/spin#> .
 @prefix dqc:	<http://semwebquality.org/ontologies/dq-constraints#> .
@@ -128,8 +128,8 @@ yields following result which is ready to be stored in the triplestore:
 @prefix dh:	<http://www.w3.org/ns/ldt/document-hierarchy/domain#> .
 @prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 
-<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> a dh:Document ;
-  foaf:primaryTopic <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> .
-<http://localhost:8080/graphity-client/items/I%27m%20a%20Thing#this> a owl:Thing ;
-  foaf:isPrimaryTopicOf <http://localhost:8080/graphity-client/items/I%27m%20a%20Thing> .
+<http://localhost:8080/Web-Client/items/I%27m%20a%20Thing> a dh:Document ;
+  foaf:primaryTopic <http://localhost:8080/Web-Client/items/I%27m%20a%20Thing#this> .
+<http://localhost:8080/Web-Client/items/I%27m%20a%20Thing#this> a owl:Thing ;
+  foaf:isPrimaryTopicOf <http://localhost:8080/Web-Client/items/I%27m%20a%20Thing> .
 ```
