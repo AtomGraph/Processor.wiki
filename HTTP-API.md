@@ -1,5 +1,5 @@
 CRUD operations
----------
+---------------
 
 This table shows a mapping between URIs, HTTP methods and operations.
 
@@ -11,68 +11,32 @@ This table shows a mapping between URIs, HTTP methods and operations.
 The update is done using SPARQL 1.1 Update command defined by the LDT template's [`ldt:update`](LDT-vocabulary) property. However, [Graph Store Protocol](https://www.w3.org/TR/sparql11-http-rdf-update/) is often more convenient .
 
 Content negotiation is implemented via the [`Accept`](https://tools.ietf.org/html/rfc7231#section-5.3.2) request header.
+All RDF serializations supported by Jena (registered in [`RDFLanguages`](https://jena.apache.org/documentation/javadoc/arq/org/apache/jena/riot/RDFLanguages.html)) are accepted, plus [RDF/POST](http://www.lsrn.org/semweb/rdfpost.html).
 
-Here's the map of AtomGraph Processor HTTP API:
+Status codes
+-----------
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Request payload</th>
-      <th>Target class</th>
-      <th>Provenance</th>
-      <th>SPARQL operation</th>
-      <th>Target graph</th>
-      <th>Response status</th>  
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="2"><samp>POST</samp></td>
-      <td><code>dh:Container</code></td>
-      <td rowspan="2"><code>dh:Container</code></td>
-      <td>every <code>foaf:Document</code> gets <code>sioc:has_container &lt;target&gt;</code>
-      <td rowspan="2"><code>INSERT DATA</code></td>
-      <td rowspan="2">default</td>
-      <td rowspan="2"><samp>303 See Other</samp> if success<br/><samp>400 Bad Request</samp> if constraint validation</td>
-    </tr>
-    <tr>
-      <td><code>dh:Document</code></td>
-      <td>every <code>dh:Container</code> gets <code>sioc:has_parent &lt;target&gt;</code>
-    </tr>
-    <tr>
-      <td rowspan="2"><samp>PUT</samp></td>
-      <td rowspan="2"><code>dh:Document</code></td>
-      <td><code>dh:Document</code></td>
-      <td></td>
-      <td><code>DELETE</code> using <code>dh:update</code><br/>
-        <code>INSERT DATA</code>
-      </td>
-      <td rowspan="2">default</td>
-      <td><samp>200 OK</samp> if success<br/><samp>400 Bad Request</samp> if constraint validation</td>
-    </tr>
-    <tr>
-      <td>none</td>
-      <td>???</td>
-      <td><code>INSERT DATA</code></td>
-      <td><samp>201 Created</samp></td>
-    </tr>
-    <tr>
-      <td rowspan="2"><samp>DELETE</samp></td>
-      <td rowspan="2"></td>
-      <td><code>dh:Container</code></td>
-      <td rowspan="2"></td>
-      <td rowspan="2"><code>DELETE</code> using <code>dh:update</code></td>
-      <td rowspan="2">default</td>
-      <td rowspan="2"><samp>204 No Content</samp></td>
-    </tr>
-    <tr>
-      <td><code>dh:Document</code></td>
-    </tr>
-  </tbody>
-</table>
-
-All RDF serializations supported by Jena (registered in [`RDFLanguages`](https://jena.apache.org/documentation/javadoc/arq/org/apache/jena/riot/RDFLanguages.html)) are accepted.
+| Method | Success | Failure | Message |
+|---|---|---|---|
+| `GET` | [`200 OK`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.3.1) | | Resource description returned |
+| | | [`400 Bad Request`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.1) | Unrecognized parameter name |
+| | | [`400 Bad Request`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.1) | Invalid parameter value |
+| | | [`404 Not Found`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.5) | Resource not found |
+| | | [`406 Not Acceptable`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.7) | Media type not supported |
+| `POST` | [`201 Created`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.3.2) | | Resource created |
+| | | [`400 Bad Request`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.1) | Invalid request body syntax |
+| | | [`400 Bad Request`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.1) | Constraint violation |
+| | | [`404 Not Found`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.5) | Resource not found |
+| | | [`409 Conflict`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.10) | Resource already exists |
+| | | [`415 Unsupported Media Type`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.16) | Media type not supported |
+| `PUT` | [`200 OK`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.3.1) | | Resource description updated |
+| | | [`400 Bad Request`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.1) | Invalid request body syntax |
+| | | [`400 Bad Request`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.1) | Constraint violation |
+| | | [`404 Not Found`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.5) | Resource not found |
+| | | [`409 Conflict`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.10) | Resource description has changed |
+| | | [`415 Unsupported Media Type`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.16) | Media type not supported |
+| `DELETE` | [`204 No Content`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.3.5) | | Resource deleted |
+| | | [`404 Not Found`](https://tools.ietf.org/html/draft-ietf-httpbis-semantics-03#section-9.5.5) | Resource not found |
 
 Validation
 ----------
