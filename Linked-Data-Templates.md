@@ -8,29 +8,16 @@ Templates `dh:Container` and `dh:Item` are [built-in templates](LDT-vocabulary#b
 
 An example of a Linked Data Template that extends built-in container template and overrides its properties:
 
-    <#LabelResourcesContainer> a ldt:Template ;
-        rdfs:subClassOf dh:Container ;
-        ldt:path "/resources/labelled" ;
-        ldt:query <#DescribeLabelResources> ;
-        ldt:param [ a ldt:Argument ;
-            rdfs:label "Limit" ;
-            spl:predicate dh:limit ;
-            spl:valueType xsd:long ;
-            spl:defaultValue 20 ;
-            spl:optional true
-        ], [ a ldt:Argument ;
-            rdfs:label "Order by" ;
-            spl:predicate dh:orderBy ;
-            spl:valueType xsd:string ;
-            spl:optional true ;
-            spl:defaultValue "title"
-        ] ;
+    :LabelResourcesContainer a ldt:Template ;
+        ldt:extends dht:Container ;
+        ldt:match "/resources/labelled" ;
+        ldt:query :DescribeLabelResources ;
         rdfs:label "Labelled resource container" ;
         rdfs:isDefinedBy <#> .
 
 In this example, resource's URI template is `/resources/labelled`, defined using `ldt:path` property. The template is mapped to the following SPARQL query in SPIN syntax using `ldt:query` property:
 
-    <#DescribeLabelResources>    a       sp:Describe ;
+    :DescribeLabelResources    a       sp:Describe ;
           sp:text """
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
