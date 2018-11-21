@@ -65,6 +65,7 @@ These properties can be used on [Linked Data Templates](Linked-Data-Templates#re
   <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
   <dt><code>ldt:path</code></dt>
   <dd>Container-relative URI template for blank node skolemization</dd>
+  <dd>Variable names in the URI template map to property local names in the resource description and can be chained using <code>.</code> as as separator (e.g. <code>{primaryTopic.label}</code>). Property values are bound to the variables during URI building.</dd>
   <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
   <dt><code>ldt:param</code></dt>
   <dd>Query string parameters as <code>ldt:Parameter</code>s</dd>
