@@ -45,7 +45,6 @@ Classes
   <dd>Could be generalized for ASK and SELECT queries as well</dd>
   <dt><code>ldt:Update</code></dt>
   <dd>A subclass of SPIN's <code>sp:Update</code> class</dd>
-
 </dl>
 
 
@@ -67,6 +66,8 @@ These properties can be used on [Linked Data Templates](Linked-Data-Templates#re
   <dd>Container-relative URI template for blank node skolemization</dd>
   <dd>Variable names in the URI template map to property local names in the resource description and can be chained using <code>.</code> as as separator (e.g. <code>{primaryTopic.label}</code>). Property values are bound to the variables during URI building.</dd>
   <dd>See also <a href="http://docs.oracle.com/cd/E19798-01/821-1841/6nmq2cp26/index.html">JAX-RS URI template syntax</a>.</dd>
+  <dt><code>ldt:fragment</code></dt>
+  <dd>URI fragment template, e.g. <code>#this</code></dd>
   <dt><code>ldt:param</code></dt>
   <dd>Query string parameters as <code>ldt:Parameter</code>s</dd>
   <dt><code>ldt:lang</code></dt>
