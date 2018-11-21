@@ -1,6 +1,3 @@
-Built-in Linked Data Templates
-==================
-
 Document Hierarchy Templates
 ----------------------------
 
