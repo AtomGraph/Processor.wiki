@@ -8,7 +8,7 @@ In the dataset, a structure of this wiki could be described like this:
 ```
   @base         <https://github.com/AtomGraph/> .
 
-  @prefix dh:	<http://www.w3.org/ns/ldt/document-hierarchy/domain#> .
+  @prefix dh:	<https://www.w3.org/ns/ldt/document-hierarchy/domain#> .
   @prefix foaf: <http://xmlns.com/foaf/0.1/> .
   @prefix sioc:	<http://rdfs.org/sioc/ns#> .
 
