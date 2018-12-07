@@ -89,7 +89,7 @@ During [request processing](How-Processor-works) in Processor, if the `http://lo
     }
 
 As you can see, `?this` has been bound to the request URI.
-Because `:LabelResourcesContainer` extends [`dht:Container`](Built-in-ontologies#document-hierarchy) and the query contains a sub-`SELECT`, result modifiers `LIMIT` and `OFFSET` are set to `dh:limit` and `dh:orderBy` parameter values.
+Because `:LabelResourcesContainer` extends [`dht:Container`](Built-in-ontologies#document-hierarchy) and the query contains a sub-`SELECT`, result modifiers `LIMIT` and `OFFSET` are set to `dhr:Limit` and `dht:OrderBy` parameter values.
 
 User interface templates
 ------------------------
