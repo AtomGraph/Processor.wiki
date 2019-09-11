@@ -1,15 +1,43 @@
 **See the [Linked Data Templates](https://atomgraph.github.io/Linked-Data-Templates/) for a detailed specification of how templates are defined and executed**
 
-AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RDF/OWL. Linked Data Template defines a class of document resources that:
+Ontologies
+-------
+
+AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RDF/OWL. The ontology is defined like this:
+
+```turtle
+: a ldt:Ontology ;
+    owl:imports ct:, sp: ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Example templates" .
+```
+
+Templates
+---------
+
+LDT template matches a class of document resources that:
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from the same SPARQL query
+
+However it is not a "class" in an OWL sense.
+
+Correspondingly, `ldt:match` and `ldt:query` are two required properties for a template:
+
+```turtle
+:LabelResources a ldt:Template ;
+    ldt:match "/resources/labelled" ;
+    ldt:query :DescribeLabelResources ;
+    rdfs:isDefinedBy : .
+```
+
+`rdfs:isDefinedBy` identifies which LDT ontology the template belongs to. Templates can also have [additional properties](https://github.com/AtomGraph/Processor/wiki/LDT-vocabulary#properties-1).
 
 Inheritance
 ----------
 
-Template `ct:Document` is a [built-in template](Built-in-ontologies#templates), all other templates extend it by using the `ldt:extends` property. Extending templates inherit LDT annotation properties from super-templates, unless they override inheritance by defining their own property.
+Template `ct:Document` is the lowest-level [built-in template](Built-in-ontologies#templates), all other templates extend it by using the `ldt:extends` property. Extending templates inherit LDT annotation properties from super-templates, unless they override inheritance by defining their own property.
 
-An example of a Linked Data Template that extends built-in container template and overrides its properties:
+We modify our example to extends a built-in template and override its properties:
 
 ```turtle
 :LabelResources a ldt:Template ;
@@ -24,12 +52,10 @@ An example of a Linked Data Template that extends built-in container template an
 URI templates
 -------------
 
-AtomGraph Processor is using the JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which LDT is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
+AtomGraph Processor is using the JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which LDT is using to select the best match even if the request URI is matching multiple templates. For example, a more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
 
 Query templates
 --------------
-
-LDT template's URI template is defined using the `ldt:path` property. In the above example its value is `/resources/labelled`.
 
 AtomGraph Processor is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are instances of [SPIN query](http://spinrdf.org/sp.html#sp-Queries) class, e.g. of `sp:Describe` or `sp:Construct`. For example:
 
@@ -57,13 +83,18 @@ Read more about [SPIN - SPARQL Inferencing Notation](http://spinrdf.org).
 Parameters
 ----------
 
+Templates can have parameters:
+
 ```turtle
 :LabelParam a ldt:Parameter ;
     rdfs:label "Label parameter" ;
     spl:predicate :label ;
     spl:optional true ;
+    spl:valueType xsd:string ;
     rdfs:isDefinedBy : .
 ```
+
+Parameters can be optional or mandatory and can define a value type. The local name of the predicate is the name by which it can be referenced in the URL query string, i.e. `label` in this case. A value provided for a parameter is called an argument, e.g. `?label=foo`.
 
 Query bindings
 --------------
