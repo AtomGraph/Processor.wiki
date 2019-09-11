@@ -1,7 +1,7 @@
 Running standalone Processor
 ----------------------------
 
-Use Docker image [atomgraph/processor](https://hub.docker.com/r/atomgraph/processor/).
+Use Docker image [`atomgraph/processor`](https://hub.docker.com/r/atomgraph/processor/).
 
 Using Processor in your application
 ------------------------
