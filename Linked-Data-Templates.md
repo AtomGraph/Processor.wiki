@@ -12,6 +12,8 @@ AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RD
     rdfs:label "Example templates" .
 ```
 
+LDT ontologies can import other ontologies (LDT or not) using `owl:imports`. A common case is importing some of the [built-in ontologies](Built-in-ontologies).
+
 Templates
 ---------
 
