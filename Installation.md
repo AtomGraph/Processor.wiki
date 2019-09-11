@@ -1,10 +1,7 @@
 Running standalone Processor
 ----------------------------
 
-To run AtomGraph Processor:
-* [build from source](#building-from-source) as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
-* run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
-* open the webapp in a browser (on an address such as [http://localhost:8080/graphity-processor](http://localhost:8080/graphity-processor); it depends on host, Tomcat port and application context path)
+Use Docker image [atomgraph/processor](https://hub.docker.com/r/atomgraph/processor/).
 
 Using Processor in your application
 ------------------------
@@ -18,7 +15,7 @@ To add AtomGraph Processor dependency:
 
         <dependencies>
             <dependency>
-                <groupId>org.graphity</groupId>
+                <groupId>com.atomgraph</groupId>
                 <artifactId>processor</artifactId>
                 <version>1.1.3</version>
             </dependency>
