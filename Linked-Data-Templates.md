@@ -7,36 +7,68 @@ AtomGraph sitemap ontology contains Linked Data Templates (LDTs) expressed in RD
 Inheritance
 ----------
 
-Templates `dht:Container` and `dht:Item` are [built-in templates](Built-in-LDT-vocabularies), all other templates extend them by using `ldt:extends` property. Extending templates inherit LDT annotation properties from superclasses, unless they override inheritance by defining own property.
+Template `ct:Document` is a [built-in template](Built-in-ontologies#templates), all other templates extend it by using the `ldt:extends` property. Extending templates inherit LDT annotation properties from super-templates, unless they override inheritance by defining their own property.
 
 An example of a Linked Data Template that extends built-in container template and overrides its properties:
 
-    :LabelResourcesContainer a ldt:Template ;
-        ldt:extends dht:Container ;
-        ldt:match "/resources/labelled" ;
-        ldt:query :DescribeLabelResources ;
-        rdfs:label "Labelled resource container" ;
-        rdfs:isDefinedBy <#> .
+```turtle
+:LabelResources a ldt:Template ;
+    ldt:extends ct:Document ;
+    ldt:match "/resources/labelled" ;
+    ldt:query :DescribeLabelResources ;
+    ldt:param :LabelParam ;
+    rdfs:label "Labelled resource container" ;
+    rdfs:isDefinedBy : .
+```
 
 URI templates
 -------------
 
-AtomGraph Processor is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which LDT is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
+AtomGraph Processor is using the JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which LDT is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
 
 Query templates
 --------------
 
 LDT template's URI template is defined using the `ldt:path` property. In the above example its value is `/resources/labelled`.
 
-AtomGraph Processor is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are instances of [SPIN query](http://spinrdf.org/sp.html#sp-Queries) class, e.g. of `sp:Describe` or `sp:Construct`.
+AtomGraph Processor is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are instances of [SPIN query](http://spinrdf.org/sp.html#sp-Queries) class, e.g. of `sp:Describe` or `sp:Construct`. For example:
+
+```turtle
+:DescribeLabelResources a sp:Describe ;
+      sp:text """
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+DESCRIBE ?this ?resource WHERE {
+    {
+        SELECT ?resource
+        WHERE {
+            ?resource rdfs:label|dct:title ?label .
+            FILTER isURI(?resource) .
+        }
+    } .
+}"""^^xsd:string ;
+    rdfs:isDefinedBy : .
+```
 SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
 
 Read more about [SPIN - SPARQL Inferencing Notation](http://spinrdf.org).
 
+Parameters
+----------
+
+```turtle
+:LabelParam a ldt:Parameter ;
+    rdfs:label "Label parameter" ;
+    spl:predicate :label ;
+    spl:optional true ;
+    rdfs:isDefinedBy : .
+```
+
 Query bindings
 --------------
 
-Like in SPIN API, `?this` variable has a special meaning in AtomGraph. When processsing SPARQL query, LDT always sets values to the following variables:
+Like in SPIN API, `?this` variable has a special meaning in AtomGraph. When processing SPARQL query, LDT always sets values to the following variables:
 <dl>
   <dt>?this</dt>
   <dd>the absolute URI of the request (<em>excluding query string</em>)</dd>
@@ -44,31 +76,14 @@ Like in SPIN API, `?this` variable has a special meaning in AtomGraph. When proc
 
 For example, if a template is with a query `DESCRIBE ?this`, what will be executed is `DESCRIBE <http://localhost:8080/>` if request to [http://localhost:8080](http://localhost:8080) matches this template.
 
+Moreover, template parameter arguments become query bindings as well.
+
 Execution
 ---------
 
-Lets consider that our `:LabelResourcesContainer` template is defined with the following query, and our server runs on `http://localhost:8080/`:
+Lets consider our `:LabelResources` template and assume that our LDT server's base URI is `http://localhost:8080/`.
 
-    :DescribeLabelResources    a       sp:Describe ;
-          sp:text """
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-    PREFIX sioc: <http://rdfs.org/sioc/ns#>
-    PREFIX dc:   <http://purl.org/dc/elements/1.1/>
-    PREFIX dct:  <http://purl.org/dc/terms/>
-    
-    DESCRIBE ?this ?resource WHERE {
-        {
-            SELECT ?resource
-            WHERE {
-                ?resource rdfs:label|dct:title ?label .
-                FILTER isURI(?resource) .
-            }
-        } .
-    }"""^^xsd:string .
-
-
-During [request processing](How-Processor-works) in Processor, if the `http://localhost:8080/resources/labelled?limit=20&order-by=label` URI is dereferenced, the following query will be executed on the SPARQL backend:
+During [request processing](How-Processor-works) in Processor, if the `http://localhost:8080/resources/labelled?label=foo` URI is dereferenced, the following query will be executed on the SPARQL backend:
 
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
@@ -80,18 +95,16 @@ During [request processing](How-Processor-works) in Processor, if the `http://lo
         {
             SELECT ?resource
             WHERE {
-                ?resource rdfs:label|dct:title ?label .
+                ?resource rdfs:label|dct:title "foo" .
                 FILTER isURI(?resource) .
             }
-            LIMIT 20
-            ORDER BY ?label
         } .
     }
 
-As you can see, `?this` has been bound to the request URI.
-Because `:LabelResourcesContainer` extends [`dht:Container`](Built-in-ontologies#document-hierarchy) and the query contains a sub-`SELECT`, result modifiers `LIMIT` and `OFFSET` are set to `dhr:Limit` and `dht:OrderBy` parameter values.
+As you can see, `?this` has been bound to the request URI, and `?label` has been bound to the argument value `foo`.
+Without the argument value present, `?label` would be bound and would remain a variable.
 
 User interface templates
 ------------------------
 
-For XSLT stylesheet support, see [AtomGraph Web-Client](../../Web-Client/wiki/How-Web-Client-works).
+For user interface support, see [AtomGraph Web-Client](../../Web-Client/wiki/How-Web-Client-works).
