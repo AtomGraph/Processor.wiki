@@ -39,28 +39,5 @@ WHERE
   }</code></pre></dd>
 </dl>
 
-[Document Hierarchy](../blob/master/src/main/resources/com/atomgraph/processor/dht.ttl)
----------------------------------------------------------------------------------------
-
-<dl>
-    <dt><code>dht:Container</code></dt>
-    <dd>Extends <code>ct:Document</code></dd>
-    <dd>Maps to SPARQL query<pre><code>PREFIX  foaf: &lt;http://xmlns.com/foaf/0.1/&gt;
-DESCRIBE ?this ?child
-WHERE
-  { ?this ?p ?o
-    OPTIONAL
-      { { SELECT DISTINCT ?child
-          WHERE
-            {   { ?child sioc:has_parent ?this }
-              UNION
-                { ?child sioc:has_container ?this }
-            }
-        }
-      }
-  }</code></pre></dd>
-   <dd><strong>A template needs (directly or indirectly) extend <code>dht:Container</code> and contain a sub-<code>SELECT</code> in its query in order to support pagination.</strong></dd>
-</dl>
-
 [Topic Hierarchy](../blob/master/src/main/resources/com/atomgraph/processor/tht.ttl)
 ------------------------------------------------------------------------------------
