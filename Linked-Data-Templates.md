@@ -75,7 +75,7 @@ DESCRIBE ?this ?resource WHERE {
             FILTER isURI(?resource) .
         }
     } .
-}"""^^xsd:string ;
+}""" ;
     rdfs:isDefinedBy : .
 ```
 SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
