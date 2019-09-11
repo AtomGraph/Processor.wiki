@@ -37,9 +37,9 @@ Correspondingly, `ldt:match` and `ldt:query` are two required properties for a t
 Inheritance
 ----------
 
-Template `ct:Document` is the lowest-level [built-in template](Built-in-ontologies#templates), all other templates extend it by using the `ldt:extends` property. Extending templates inherit LDT annotation properties from super-templates, unless they override inheritance by defining their own property.
+Templates can extend each other using the `ldt:extends` property. Extending templates inherit LDT annotation properties from super-templates, unless they override inheritance by defining their own property.
 
-We modify our example to extends a built-in template and override its properties:
+We modify our example to extend a built-in template and override its properties:
 
 ```turtle
 :LabelResources a ldt:Template ;
@@ -50,6 +50,8 @@ We modify our example to extends a built-in template and override its properties
     rdfs:label "Labelled resource container" ;
     rdfs:isDefinedBy : .
 ```
+
+`ct:Document` is the lowest-level [built-in template](Built-in-ontologies#templates). In this example the sub-template overrides all of super-template's properties so the inheritance has no effect.
 
 URI templates
 -------------
