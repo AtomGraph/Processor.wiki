@@ -137,7 +137,7 @@ During [request processing](How-Processor-works) in Processor, if the `http://lo
     }
 
 As you can see, `?this` has been bound to the request URI, and `?label` has been bound to the argument value `foo`.
-Without the argument value present, `?label` would be bound and would remain a variable.
+Without the argument value present, `?label` would *not* be bound and would remain a variable.
 
 User interface templates
 ------------------------
