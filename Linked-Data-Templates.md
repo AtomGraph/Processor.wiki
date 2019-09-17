@@ -23,7 +23,9 @@ LDT template matches a class of document resources that:
 
 However it is not a "class" in an OWL sense.
 
-Correspondingly, `ldt:match` and `ldt:query` are two required properties for a template:
+Correspondingly, there are two required properties for a template:
+* `ldt:match` value is the [URI template](#uri-templates) matched against HTTP request URI
+* `ldt:query` value is the [SPARQL query](#query-templates) executed against the application's SPARQL service (after [query bindings](query-bindings) are applied)
 
 ```turtle
 :LabelResources a ldt:Template ;
