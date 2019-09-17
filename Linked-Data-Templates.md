@@ -34,6 +34,7 @@ For example:
     ldt:query :DescribeLabelResources ;
     rdfs:isDefinedBy : .
 ```
+The template URI does not matter for the matching process, but it allows template reuse, e.g. [extending](#inheritance) templates or referencing them from another LDT ontology.
 
 `rdfs:isDefinedBy` identifies which LDT ontology the template belongs to. Templates can also have [additional properties](https://github.com/AtomGraph/Processor/wiki/LDT-vocabulary#properties-1).
 
