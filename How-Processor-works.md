@@ -7,7 +7,7 @@ declarative ontology in order to respond to HTTP requests for Linked Data.
 
 The processing is based on the idea
 that resources with the same URI pattern also share the same representation pattern and, in the case of a
-triplestore-backed system, the same SPARQL query pattern. The webapp ontology contains [Linked Data Templates](https://github.com/AtomGraph/Processor/wiki/Linked-Data-Templates) that map URI templates to SPARQL query templates and are used for request matching and response building. A request to an LDT server can be seen as an LDT template call.
+triplestore-backed system, the same SPARQL query pattern. The application ontology contains [Linked Data Templates](https://github.com/AtomGraph/Processor/wiki/Linked-Data-Templates) that map URI templates to SPARQL query templates and are used for request matching and response building. A request to an LDT server can be seen as an LDT template call.
 
 [SPIN - SPARQL Syntax](http://spinrdf.org/sp.html) by
 [TopQuadrant](http://www.topquadrant.com) is used to express SPARQL queries and their templates as RDF.
