@@ -10,7 +10,7 @@ Every interaction with an LDT processor can be seen as a template call with argu
 
 # Error responses
 
-Any [HTTP response code](HTTP-API) other than `2xx` will include a machine-readable RDF description of the error:
+Any [HTTP response code](HTTP-API) other than `2xx` will include a machine-readable RDF description of the error. An example with `500 Internal Server Error`:
 
 ```turtle
 [
