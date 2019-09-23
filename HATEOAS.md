@@ -2,7 +2,7 @@ Processor supports [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS) in two ways.
 
 # Template calls
 
-Every interaction with an LDT processor can be seen as a template call with arguments:
+Every interaction with an LDT processor can be seen as a template call with [LDT parameter](Linked-Data-Templates#parameters) arguments:
 * `?this` bound to the request absolute path (request URI without query string) as the default argument
 * arguments provided in the URI query string
 
