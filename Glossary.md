@@ -1,6 +1,6 @@
 <dl>
   <dt>sitemap</dt>
-  <dd>OWL ontology containing <code>ldt:Template</code> instances which combine URI and SPIN templates and other annotations. There is one principal ontology which can import others using <code>owl:imports</code>. When Linked Data is requested, AtomGraph Processor interprets the sitemap and responds by querying data from/writing data into the dataset via a SPARQL service.</dd>
+  <dd>OWL ontology containing <a href="Linked-Data-Templates">resource templates</a> (<code>ldt:Template</code> instances) which combine URI and SPIN templates and other annotations. There is one principal ontology which can import others using <code>owl:imports</code>. When Linked Data is requested, AtomGraph Processor interprets the sitemap and responds by querying data from/writing data into the dataset via a SPARQL service.</dd>
   <dt>dataset</dt>
   <dd>A file containing instance data (ABox) of the application. Instance types should be aligned with sitemap types and <a href="Document-hierarchy">document hierarchy</a>.</dd>
   <dt>service</dt>
