@@ -6,7 +6,7 @@
   <dt>service</dt>
   <dd>A service containing instance data (ABox) of the application and implementing SPARQL 1.1 Protocol and optionally Graph Store Protocol. Instance types should be aligned with sitemap types.</dd>
   <dt>constraint</dt>
-  <dd>SPIN constraints are part of the sitemap, attached to <a href="Linked-Data-Templates">resource templates</a>. They validate all write requests with RDF data payload. If the data is valid, processing continues to skolemization. Otherwise, <samp>400 Bad Request</samp> with violations details is returned.</dd>
+  <dd>SPIN constraints are part of the sitemap attached to classes. They validate all write requests with RDF data payload by validating RDF instances against constraints of their type classes, if there are any. If the data is valid, processing continues to skolemization. Otherwise, <samp>400 Bad Request</samp> with violations details is returned.</dd>
   <dt>skolemization</dt>
   <dd>The process of building URIs for blank nodes during <a href="Data-input">data input</a> using URI skolemization templates of <a href="Linked-Data-Templates">resource templates</a>.</dd>
   <dt>topic</dt>
