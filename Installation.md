@@ -8,10 +8,10 @@ Using Processor in your application
 
 To add AtomGraph Processor dependency:
 * for a stable version
-  * find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/processor/)
+  * find [the latest one on Maven](http://mvnrepository.com/artifact/com.atomgraph/processor/)
 * for a `SNAPSHOT` version
   * [build from source](#building-from-source)
-* add GP as a Maven dependency in your project using an IDE, or in the `pom.xml` file:
+* add Maven dependency in your project using an IDE, or in the `pom.xml` file:
 
         <dependencies>
             <dependency>
@@ -26,9 +26,9 @@ To add AtomGraph Processor dependency:
 Building from source
 --------------------
 
-  * [install AtomGraph Core](../../graphity-core/wiki/Installation) dependency
+  * [install AtomGraph Core](../../Core/wiki/Installation) dependency
   * checkout the source code
   * build it as `jar` using Maven (`dependency` Maven profile: `mvn -Pdependency package`)
   * build it as `war` using Maven (`standalone` Maven profile: `mvn -Pstandalone package`)
 
-See also [AtomGraph Client installation](../../graphity-client/wiki/Installation).
+See also [AtomGraph Client installation](../../Web-Client/wiki/Installation).
